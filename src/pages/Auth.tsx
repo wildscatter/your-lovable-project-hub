@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Mail, Lock, Eye, EyeOff, LogIn, UserPlus, ArrowLeft, Sparkles, Shield, Gift, Trophy, Star } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import posthog from "@/lib/posthog";
 
 type AuthView = "login" | "signup" | "forgot";
 
@@ -49,7 +50,8 @@ const Auth = () => {
       if (view === "login") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
-        
+        posthog.capture("user_logged_in", { method: "email_password" });
+        posthog.logger.info("user logged in", { method: "email_password" });
         navigate("/");
       } else {
         const redirectUrl = referrerId 
@@ -60,9 +62,12 @@ const Auth = () => {
           options: { emailRedirectTo: redirectUrl },
         });
         if (error) throw error;
+        posthog.capture("user_signed_up", { method: "email_password", has_referrer: !!referrerId });
         navigate(`/email-sent?type=signup&email=${encodeURIComponent(email)}`);
       }
     } catch (error: any) {
+      posthog.capture("auth_failed", { action: view === "login" ? "login" : "signup" });
+      posthog.logger.warn("auth attempt failed", { action: view === "login" ? "login" : "signup" });
       toast({ title: "Error", description: error.message, variant: "destructive" });
     } finally {
       setLoading(false);
@@ -78,6 +83,7 @@ const Auth = () => {
         redirectTo: `${window.location.origin}/reset-password`,
       });
       if (error) throw error;
+      posthog.capture("password_reset_requested");
       navigate(`/email-sent?type=reset&email=${encodeURIComponent(resetEmail)}`);
     } catch (error: any) {
       toast({ title: "Error", description: error.message, variant: "destructive" });

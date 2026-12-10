@@ -2,6 +2,7 @@ import { telegramUrl } from "@/lib/telegram";
 import { Send } from "lucide-react";
 import Header from "./Header";
 import Footer from "./Footer";
+import posthog from "@/lib/posthog";
 
 export default function VipAssistantLanding() {
   return (
@@ -52,6 +53,7 @@ export default function VipAssistantLanding() {
               href={telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => posthog.capture("telegram_link_clicked", { location: "vip_landing" })}
               className="relative mx-auto -mb-4 -mt-5 flex min-h-12 w-fit max-w-[calc(100%-1rem)] items-center justify-center gap-2 rounded-xl bg-[#279bd0] px-4 py-2 text-sm font-black text-white shadow-[0_15px_30px_rgba(0,0,0,.35)] transition hover:bg-[#168ec5] focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#e1fb50] sm:-mb-6 sm:-mt-8 sm:min-h-[72px] sm:gap-4 sm:px-8 sm:text-2xl"
             >
               <Send size={24} fill="white" strokeWidth={1.6} className="shrink-0" /> CHAT ON TELEGRAM

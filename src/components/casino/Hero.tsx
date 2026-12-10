@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Gift, ArrowDown } from "lucide-react";
 import VipOfferWizard from "@/components/casino/VipOfferWizard";
+import posthog from "@/lib/posthog";
 
 const Hero = () => {
   const [claimed, setClaimed] = useState(10000);
@@ -60,7 +61,7 @@ const Hero = () => {
                 <Button
                   variant="outline"
                   size="lg"
-                  onClick={() => setWizardOpen(true)}
+                  onClick={() => { posthog.capture("vip_wizard_opened", { source: "hero" }); setWizardOpen(true); }}
                   className="border-emerald/30 text-emerald hover:bg-emerald/10 hover:text-emerald font-semibold text-sm px-8 py-5 rounded-xl transition-all min-h-[48px]"
                 >
                   <Gift className="h-4 w-4 mr-2" />
@@ -110,7 +111,7 @@ const Hero = () => {
               <div className="relative">
                 <Button
                   variant="outline"
-                  onClick={() => setWizardOpen(true)}
+                  onClick={() => { posthog.capture("vip_wizard_opened", { source: "hero_mobile" }); setWizardOpen(true); }}
                   className="border-emerald/30 text-emerald hover:bg-emerald/10 hover:text-emerald font-semibold text-sm py-4 px-4 rounded-xl transition-all active:scale-[0.98] min-h-[44px]"
                 >
                   <Gift className="h-4 w-4 mr-1" />

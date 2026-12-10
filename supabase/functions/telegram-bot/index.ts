@@ -147,19 +147,70 @@ async function getTopCasinos(supabase: any) {
   return data || [];
 }
 
-async function askAI(question: string): Promise<string> {
+// PostHog AI Observability: the AI gateway is called with plain fetch (no vendor SDK),
+// so each call is reported with a manual $ai_generation event via the capture API.
+const POSTHOG_API_KEY = Deno.env.get("POSTHOG_API_KEY");
+const POSTHOG_HOST = Deno.env.get("POSTHOG_HOST");
+
+const AI_GATEWAY_BASE_URL = "https://ai.gateway.lovable.dev/v1";
+const AI_MODEL = "google/gemini-3-flash-preview";
+
+function captureAiGeneration(distinctId: string, properties: Record<string, unknown>) {
+  if (!POSTHOG_API_KEY || !POSTHOG_HOST) {
+    console.warn(
+      "POSTHOG_API_KEY / POSTHOG_HOST variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once POSTHOG_API_KEY and POSTHOG_HOST are configured"
+    );
+    return;
+  }
+  // Fire-and-forget: the bot's reply never waits on PostHog, and failures are swallowed.
+  const sent = fetch(`${POSTHOG_HOST}/i/v0/e/`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      api_key: POSTHOG_API_KEY,
+      event: "$ai_generation",
+      distinct_id: distinctId,
+      properties,
+      timestamp: new Date().toISOString(),
+    }),
+  }).catch((e) => console.error("PostHog capture error:", e));
+  // Keep the edge runtime alive until the event is delivered, without blocking the response.
+  (globalThis as any).EdgeRuntime?.waitUntil?.(sent);
+}
+
+// One Telegram chat is one conversation (session); each askAI call is one turn (trace).
+async function askAI(question: string, telegramId?: number, chatId?: number): Promise<string> {
   const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
   if (!LOVABLE_API_KEY) return "Sorry, the AI assistant is temporarily unavailable. Please try again later!";
 
+  const traceId = crypto.randomUUID();
+  const startedAt = Date.now();
+  const distinctId = telegramId !== undefined ? `tg_${telegramId}` : `tg_anon_${traceId}`;
+  const aiInput = [
+    { role: "system", content: AI_SYSTEM_PROMPT },
+    { role: "user", content: question },
+  ];
+  const baseProps = {
+    $ai_trace_id: traceId,
+    $ai_session_id: chatId !== undefined ? `tg-chat-${chatId}` : null,
+    $ai_span_name: "telegram_bot_ask_ai",
+    $ai_model: AI_MODEL.split("/").pop(),
+    $ai_provider: "gemini",
+    $ai_base_url: AI_GATEWAY_BASE_URL,
+    $ai_request_url: `${AI_GATEWAY_BASE_URL}/chat/completions`,
+    $ai_input: aiInput,
+    $process_person_profile: telegramId !== undefined,
+  };
+
   try {
-    const resp = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const resp = await fetch(`${AI_GATEWAY_BASE_URL}/chat/completions`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${LOVABLE_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-3-flash-preview",
+        model: AI_MODEL,
         messages: [
           { role: "system", content: AI_SYSTEM_PROMPT },
           { role: "user", content: question },
@@ -169,13 +220,36 @@ async function askAI(question: string): Promise<string> {
 
     if (!resp.ok) {
       console.error("AI error:", resp.status);
+      captureAiGeneration(distinctId, {
+        ...baseProps,
+        $ai_latency: (Date.now() - startedAt) / 1000,
+        $ai_http_status: resp.status,
+        $ai_is_error: true,
+        $ai_error: `AI gateway returned HTTP ${resp.status}`,
+      });
       return "Sorry, I couldn't process your question. Try the menu or visit wildscatter.com!";
     }
 
     const data = await resp.json();
-    return data.choices?.[0]?.message?.content || "Couldn't process the answer. Please try again!";
+    const content = data.choices?.[0]?.message?.content;
+    captureAiGeneration(distinctId, {
+      ...baseProps,
+      $ai_input_tokens: data.usage?.prompt_tokens,
+      $ai_output_tokens: data.usage?.completion_tokens,
+      $ai_output_choices: [{ role: "assistant", content: content ?? "" }],
+      $ai_latency: (Date.now() - startedAt) / 1000,
+      $ai_http_status: resp.status,
+      $ai_stop_reason: data.choices?.[0]?.finish_reason,
+    });
+    return content || "Couldn't process the answer. Please try again!";
   } catch (e) {
     console.error("AI fetch error:", e);
+    captureAiGeneration(distinctId, {
+      ...baseProps,
+      $ai_latency: (Date.now() - startedAt) / 1000,
+      $ai_is_error: true,
+      $ai_error: e instanceof Error ? e.message : String(e),
+    });
     return "Temporary issue. Please try again later!";
   }
 }
@@ -339,7 +413,7 @@ serve(async (req) => {
         await sendMessage(token, chatId, HELP_TEXT, keyboard);
         break;
       default: {
-        const aiReply = await askAI(text);
+        const aiReply = await askAI(text, telegramId, chatId);
         await sendMessage(token, chatId, aiReply, keyboard);
         break;
       }

@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import type { User, Session } from "@supabase/supabase-js";
+import posthog from "@/lib/posthog";
 
 interface AuthContextType {
   user: User | null;
@@ -25,7 +26,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
+      (event, session) => {
+        if (session?.user) {
+          // Identify with the stable Supabase user id; PII goes on the person, not events.
+          if (posthog.get_distinct_id() !== session.user.id) {
+            posthog.identify(session.user.id, {
+              email: session.user.email,
+            });
+          }
+        } else if (event === "SIGNED_OUT") {
+          posthog.reset();
+        }
         setSession(session);
         setUser(session?.user ?? null);
         setLoading(false);

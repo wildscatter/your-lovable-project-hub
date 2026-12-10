@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { CheckCircle, ChevronRight, ChevronLeft, Loader2, Sparkles } from "lucide-react";
 import emailjs from "@emailjs/browser";
+import posthog from "@/lib/posthog";
 
 const EMAILJS_SERVICE_ID = "service_m5m4d0i";
 const EMAILJS_TEMPLATE_ID = "template_yz7bh2o";
@@ -64,8 +65,13 @@ const VipOfferWizard = ({ open, onOpenChange }: VipOfferWizardProps) => {
   };
 
   const handleNext = () => {
-    if (step === 1 && validateStep1()) setStep(2);
-    else if (step === 2 && validateStep2()) setStep(3);
+    if (step === 1 && validateStep1()) {
+      posthog.capture("vip_wizard_step_completed", { step: 1, is_first_timer: isFirstTimer });
+      setStep(2);
+    } else if (step === 2 && validateStep2()) {
+      posthog.capture("vip_wizard_step_completed", { step: 2 });
+      setStep(3);
+    }
   };
 
   const handleBack = () => { setErrors({}); setStep((s) => Math.max(1, s - 1)); };
@@ -81,9 +87,17 @@ const VipOfferWizard = ({ open, onOpenChange }: VipOfferWizardProps) => {
     };
     try {
       await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY);
+      posthog.capture("vip_offer_requested", {
+        is_first_timer: isFirstTimer,
+        monthly_wagering_usd: parseFloat(wagering),
+        agreed_to_emails: agreedToEmails,
+      });
+      posthog.logger.info("vip offer request submitted", { is_first_timer: isFirstTimer });
       setSubmitted(true);
     } catch (error) {
       console.error("EmailJS error:", error);
+      posthog.logger.error("vip offer request failed to send", { is_first_timer: isFirstTimer });
+      posthog.capture("vip_offer_request_failed", { is_first_timer: isFirstTimer });
       setSubmitted(true);
     } finally {
       setSubmitting(false);

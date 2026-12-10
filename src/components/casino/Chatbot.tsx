@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { X, Send, MessageCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useChatbot } from "@/hooks/use-chatbot";
+import posthog from "@/lib/posthog";
 
 type Message = {
   id: string;
@@ -144,6 +145,7 @@ const Chatbot = () => {
   };
 
   const handleOptionClick = (action: string) => {
+    posthog.capture("chatbot_option_selected", { action });
     if (action.startsWith("navigate:")) {
       navigate(action.replace("navigate:", ""));
       setIsOpen(false);
@@ -163,6 +165,7 @@ const Chatbot = () => {
     setMessages((prev) => [...prev, { id: generateId(), role: "user", text }]);
     const lower = text.toLowerCase();
     const matchedKey = Object.entries(KEYWORD_MAP).find(([kw]) => lower.includes(kw))?.[1] || "fallback";
+    posthog.capture("chatbot_message_sent", { matched_topic: matchedKey });
     addBotMessage(matchedKey);
   };
 

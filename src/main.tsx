@@ -1,6 +1,31 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
+import posthog from "posthog-js";
 import "./index.css";
+
+const posthogToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
+const posthogHost = import.meta.env.VITE_PUBLIC_POSTHOG_HOST;
+if (posthogToken && posthogHost) {
+  posthog.init(posthogToken, {
+    api_host: posthogHost,
+    defaults: "2025-05-24",
+    // Autocapture uncaught errors (window.onerror / unhandledrejection) as $exception events.
+    capture_exceptions: true,
+    // Structured logs via posthog.logger only; console output is not forwarded.
+    logs: {
+      serviceName: "casino-web",
+      environment: import.meta.env.MODE,
+    },
+  });
+  posthog.logger.info("app booted", { path: window.location.pathname });
+} else if (import.meta.env.DEV) {
+  const missing = !posthogToken ? "VITE_PUBLIC_POSTHOG_PROJECT_TOKEN" : "VITE_PUBLIC_POSTHOG_HOST";
+  console.error(
+    new Error(
+      `${missing} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once ${missing} is configured`,
+    ),
+  );
+}
 
 const root = document.getElementById("root")!;
 // Keep account and secondary-page code out of the initial homepage download.

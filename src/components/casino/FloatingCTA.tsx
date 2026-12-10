@@ -1,6 +1,7 @@
 import { telegramUrl } from "@/lib/telegram";
 import { Send, Gift } from "lucide-react";
 import { useState } from "react";
+import posthog from "posthog-js";
 import VipOfferWizard from "./VipOfferWizard";
 
 const FloatingCTA = () => {
@@ -24,6 +25,7 @@ const FloatingCTA = () => {
           href={telegramUrl}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={() => posthog.capture("telegram_link_clicked", { location: "floating_cta" })}
           className="group flex items-center gap-2 rounded-full font-bold text-sm px-5 py-3 shadow-lg hover:shadow-xl active:scale-95 transition-all duration-200 min-h-[48px] text-white"
           style={{ backgroundColor: "#2AABEE" }}
           aria-label="Join our Telegram"

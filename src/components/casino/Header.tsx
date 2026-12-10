@@ -1,6 +1,7 @@
 import { Menu, Send } from "lucide-react";
 import { telegramUrl } from "@/lib/telegram";
 import BrandLogo from "./BrandLogo";
+import posthog from "@/lib/posthog";
 import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetClose } from "@/components/ui/sheet";
 
 export default function Header() {
@@ -32,7 +33,7 @@ export default function Header() {
                 </SheetClose>
               ))}
               <SheetClose asChild>
-                <a href={telegramUrl} target="_blank" rel="noopener noreferrer" className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#279bd0] px-4 py-3 font-bold text-white hover:bg-[#168ec5]">
+                <a href={telegramUrl} target="_blank" rel="noopener noreferrer" onClick={() => posthog.capture("telegram_link_clicked", { location: "header_menu" })} className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-[#279bd0] px-4 py-3 font-bold text-white hover:bg-[#168ec5]">
                   <Send size={20} /> Chat on Telegram
                 </a>
               </SheetClose>

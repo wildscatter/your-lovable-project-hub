@@ -14,8 +14,8 @@
     --popover: 270 13% 18%;
     --popover-foreground: 0 0% 100%;
 
-    /* Lime action color */
-    --primary: 70 96% 65%;
+    /* Action color: the homepage's story pink, light enough to read on the dark background */
+    --primary: 340 100% 76%;
     --primary-foreground: 258 32% 8%;
 
     --secondary: 270 14% 21%;
@@ -33,7 +33,7 @@
 
     --border: 270 13% 25%;
     --input: 270 13% 25%;
-    --ring: 70 96% 65%;
+    --ring: 340 100% 76%;
 
     --radius: 0.75rem;
 
@@ -53,12 +53,12 @@
 
     --sidebar-background: 258 32% 8%;
     --sidebar-foreground: 0 0% 100%;
-    --sidebar-primary: 70 96% 65%;
+    --sidebar-primary: 340 100% 76%;
     --sidebar-primary-foreground: 258 32% 8%;
     --sidebar-accent: 270 14% 21%;
     --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 270 13% 25%;
-    --sidebar-ring: 70 96% 65%;
+    --sidebar-ring: 340 100% 76%;
   }
 }
 
@@ -72,6 +72,8 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* Same type as the homepage (fonts loaded in index.html) */
+    font-family: "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

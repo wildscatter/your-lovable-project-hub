@@ -6,7 +6,7 @@ import { Sheet, SheetTrigger, SheetContent, SheetHeader, SheetTitle, SheetDescri
 
 export default function Header() {
   return (
-      <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between border-b border-white/15 bg-[#120e1b] text-white px-5 py-3 sm:px-10 sm:py-6">
+      <header className="relative z-20 mx-auto flex max-w-6xl items-center justify-between border-b-2 [border-image:linear-gradient(90deg,#5b2be0,#c13584,#f56040,#fcaf45)_1] bg-[#120e1b] text-white px-5 py-3 sm:px-10 sm:py-6">
         <BrandLogo />
         <Sheet>
           <SheetTrigger asChild>
@@ -28,7 +28,7 @@ export default function Header() {
                 ["/responsible-gambling", "Responsible gambling"],
               ].map(([href, label]) => (
                 <SheetClose asChild key={href}>
-                  <a href={href} className="rounded-lg px-3 py-3 text-base font-semibold transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#e1fb50]">{label}</a>
+                  <a href={href} className="rounded-lg px-3 py-3 text-base font-semibold transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">{label}</a>
                 </SheetClose>
               ))}
               <SheetClose asChild>

@@ -6,12 +6,12 @@ export default function Footer() {
         <BrandLogo />
         <span>© {new Date().getFullYear()} WildScatter · 18+ · Play responsibly.</span>
         <nav aria-label="Site pages" className="flex flex-wrap gap-5">
-          <a href="/blog" className="hover:text-[#e1fb50]">Blog</a>
-          <a href="/about" className="hover:text-[#e1fb50]">About</a>
-          <a href="/support" className="hover:text-[#e1fb50]">Contact</a>
-          <a href="/privacy-policy" className="hover:text-[#e1fb50]">Privacy</a>
-          <a href="/terms" className="hover:text-[#e1fb50]">Terms</a>
-          <a href="/responsible-gambling" className="hover:text-[#e1fb50]">Responsible gaming</a>
+          <a href="/blog" className="hover:text-primary">Blog</a>
+          <a href="/about" className="hover:text-primary">About</a>
+          <a href="/support" className="hover:text-primary">Contact</a>
+          <a href="/privacy-policy" className="hover:text-primary">Privacy</a>
+          <a href="/terms" className="hover:text-primary">Terms</a>
+          <a href="/responsible-gambling" className="hover:text-primary">Responsible gaming</a>
         </nav>
       </footer>
   );

@@ -1,5 +1,6 @@
 import posthog from "posthog-js";
 import SEOHead from "@/components/SEOHead";
+import { blogPosts } from "@/data/blogPosts";
 import { affiliateName, affiliateUrl, profileImage, telegramUrl } from "@/config/vipPage";
 import "./vip-home.css";
 
@@ -13,6 +14,9 @@ const websiteJsonLd = {
 
 // React 18.3 warns on camelCase `fetchPriority`; the lowercase attribute passes straight through to the HTML.
 const highPriority = { fetchpriority: "high" } as Record<string, string>;
+
+/** "What Is X? The Guide" → "What Is X?"; "Title: subtitle" → "Title". */
+const shortTitle = (title: string) => title.match(/^[^:?]*\??/)?.[0].trim() ?? title;
 
 /** Telegram mark: paper plane cut out of a circle. */
 function TelegramMark() {
@@ -101,13 +105,29 @@ export default function Index() {
       </main>
 
       <footer className="vl-foot">
-        <span>18+</span>
-        <span aria-hidden="true">·</span>
-        <span>T&amp;Cs apply</span>
-        <span aria-hidden="true">·</span>
-        <span>Affiliate link</span>
-        <span aria-hidden="true">·</span>
-        <a href="/responsible-gambling">Play responsibly</a>
+        <nav className="vl-links" aria-label="Articles">
+          {blogPosts.map((post) => (
+            <a key={post.slug} href={`/blog/${post.slug}`}>
+              {shortTitle(post.title)}
+            </a>
+          ))}
+        </nav>
+        <nav className="vl-links" aria-label="Site">
+          <a href="/blog">Blog</a>
+          <a href="/about">About</a>
+          <a href="/support">Support</a>
+          <a href="/privacy-policy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </nav>
+        <p className="vl-legal">
+          <span>18+</span>
+          <span aria-hidden="true">·</span>
+          <span>T&amp;Cs apply</span>
+          <span aria-hidden="true">·</span>
+          <span>Affiliate link</span>
+          <span aria-hidden="true">·</span>
+          <a href="/responsible-gambling">Play responsibly</a>
+        </p>
       </footer>
     </div>
   );

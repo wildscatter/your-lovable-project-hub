@@ -328,18 +328,43 @@
   transition-duration: 120ms;
 }
 
-/* ---------- 5. Footer ---------- */
+/* ---------- 5. Footer: article and site links (kept for SEO), then the legal line ---------- */
 .vl-foot {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4px 8px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 720px;
+  text-align: center;
   font-size: 11px;
   letter-spacing: 0.05em;
   color: rgba(255, 255, 255, 0.72);
 }
 
-.vl-foot a {
+.vl-links,
+.vl-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 0;
+}
+
+.vl-links a {
+  text-decoration: none !important;
+  transition: color 200ms ease;
+}
+
+.vl-links + .vl-links {
+  padding-top: 2px;
+}
+
+.vl-legal {
+  gap: 4px 8px;
+  opacity: 0.85;
+}
+
+.vl-legal a {
   text-decoration: underline;
   text-decoration-color: rgba(22, 160, 133, 0.55);
   text-underline-offset: 3px;
@@ -375,7 +400,7 @@
     transform: rotate(-12deg) translateX(-1px);
   }
   .vl-foot a:hover {
-    color: var(--ivory);
+    color: #fff;
     text-decoration-color: var(--teal);
   }
 }
@@ -517,6 +542,8 @@
   .vl-foot {
     font-size: 10px;
     letter-spacing: 0;
+  }
+  .vl-legal {
     gap: 4px 6px;
   }
   .vl-tg {

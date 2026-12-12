@@ -2,7 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, CalendarDays, User } from "lucide-react";
 import Header from "@/components/casino/Header";
 import Footer from "@/components/casino/Footer";
-import { blogPosts } from "@/data/blogPosts";
+import { blogPosts, EDITORIAL_TEAM } from "@/data/blogPosts";
 import NotFound from "./NotFound";
 import SEOHead, { DEFAULT_OG_IMAGE } from "@/components/SEOHead";
 
@@ -69,9 +69,10 @@ const BlogPost = () => {
         description: post.metaDescription || post.excerpt,
         mainEntityOfPage: url,
         image: [DEFAULT_OG_IMAGE],
-        author: post.author
-          ? { "@type": "Person", name: post.author }
-          : { "@type": "Organization", name: "WildScatter", url: "https://wildscatter.com/about" },
+        author:
+          !post.author || post.author === EDITORIAL_TEAM
+            ? { "@type": "Organization", name: EDITORIAL_TEAM, url: "https://wildscatter.com/about" }
+            : { "@type": "Person", name: post.author },
         datePublished: `${post.date}T00:00:00Z`,
         dateModified: `${updated}T00:00:00Z`,
         publisher: {

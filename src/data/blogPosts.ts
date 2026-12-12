@@ -14,6 +14,11 @@ export interface BlogPost {
   content: string;
 }
 
+/** Byline for every article. Swap in a real, named author only with a real profile behind it. */
+export const EDITORIAL_TEAM = "WildScatter editorial team";
+const EDITORIAL_BIO =
+  "WildScatter is a casino affiliate site. Our editorial team writes these guides from public bonus terms, licence registers and player reports. We earn a commission from some partner links; it doesn't decide what we write. 18+. Play responsibly.";
+
 export const blogPosts: BlogPost[] = [
   {
     slug: "best-online-casinos-2026",
@@ -21,8 +26,8 @@ export const blogPosts: BlogPost[] = [
     title: "Best Online Casinos 2026: Where Smart Players Are Heading This Year",
     excerpt: "After testing dozens of platforms over the past six months, here are the online casinos that genuinely earned their spot at the top in 2026.",
     date: "2026-03-10",
-    author: "Marcus Reid",
-    authorBio: "Marcus has been reviewing online casinos for over 8 years. He specializes in evaluating payout speeds, bonus fairness, and platform security across regulated and crypto casinos.",
+    author: EDITORIAL_TEAM,
+    authorBio: EDITORIAL_BIO,
     metaDescription: "Best online casinos 2026 — expert-tested reviews of top-rated gambling sites with fast payouts, fair bonuses, and strong player protections.",
     content: `
 ## The Casino Landscape Has Changed — Again
@@ -93,8 +98,8 @@ Don't just take my word for it — do your own research, start with small deposi
     title: "No Deposit Casino Bonuses in 2026: What's Real, What's Bait",
     excerpt: "Everyone loves free money, but most no deposit bonuses come with catches. Here's how to find the ones that actually pay out.",
     date: "2026-03-05",
-    author: "Sophie Chen",
-    authorBio: "Sophie is a former iGaming compliance analyst turned writer. She's spent 6 years dissecting bonus terms and helping players understand the fine print that casinos hope you'll skip.",
+    author: EDITORIAL_TEAM,
+    authorBio: EDITORIAL_BIO,
     metaDescription: "No deposit casino bonus 2026 — find legitimate no deposit offers with fair terms. Expert guide to claiming and cashing out free bonuses.",
     content: `
 ## The Uncomfortable Truth About "Free" Casino Money
@@ -167,8 +172,8 @@ If the casino passes your no deposit test, then consider making a deposit and cl
     title: "How to Choose a Safe Online Casino: The Complete Checklist",
     excerpt: "With thousands of online casinos competing for your attention, here's exactly how to separate the trustworthy platforms from the dangerous ones.",
     date: "2026-02-25",
-    author: "James Whitfield",
-    authorBio: "James is a cybersecurity professional and gambling industry consultant with 10 years of experience. He advises both players and operators on security best practices.",
+    author: EDITORIAL_TEAM,
+    authorBio: EDITORIAL_BIO,
     metaDescription: "How to choose a safe online casino — comprehensive guide with security checklist, license verification steps, and red flags every player should know.",
     content: `
 ## Why This Guide Exists
@@ -268,8 +273,8 @@ But even if you use our recommendations as a starting point, I encourage you to 
     title: "Casino Welcome Bonus Guide: How to Get the Most Value Without Getting Burned",
     excerpt: "Welcome bonuses can double or even triple your first deposit — but the terms matter more than the headline number. Here's what experienced players know.",
     date: "2026-02-15",
-    author: "Marcus Reid",
-    authorBio: "Marcus has been reviewing online casinos for over 8 years. He specializes in evaluating payout speeds, bonus fairness, and platform security across regulated and crypto casinos.",
+    author: EDITORIAL_TEAM,
+    authorBio: EDITORIAL_BIO,
     metaDescription: "Casino welcome bonus guide 2026 — learn how to evaluate, claim, and maximize welcome bonuses. Understand wagering requirements and avoid common traps.",
     content: `
 ## Why Welcome Bonuses Exist (And Why That Matters)
@@ -371,8 +376,8 @@ If you're a casual player or new to online casinos, welcome bonuses are usually 
     title: "What Is a VIP Casino Program? The Insider's Guide to Loyalty Rewards",
     excerpt: "VIP casino programs promise exclusive perks and better odds — but who actually benefits, and how do you know if you qualify?",
     date: "2026-02-05",
-    author: "Sophie Chen",
-    authorBio: "Sophie is a former iGaming compliance analyst turned writer. She's spent 6 years dissecting bonus terms and helping players understand the fine print that casinos hope you'll skip.",
+    author: EDITORIAL_TEAM,
+    authorBio: EDITORIAL_BIO,
     metaDescription: "What is a VIP casino program? Complete guide to casino loyalty programs, VIP tiers, rakeback, and how to maximize rewards at top online casinos in 2026.",
     content: `
 ## The VIP Question Every Casino Player Eventually Asks

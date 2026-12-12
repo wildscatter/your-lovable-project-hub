@@ -41,6 +41,7 @@ Project skills and Emil Kowalski's design skills live in `.claude/skills/` (see 
 - `conversion-copywriter`: hero, CTA, Telegram and bonus microcopy
 - `casino-content-writer`: blog posts, bonus guides, reviews, FAQs
 - `compliance-checker`: responsible gambling / advertising check
+- `conversion-analyst`: scores Telegram/bonus conversion /10 with persona simulation and PostHog (read-only)
 - `code-reviewer`: correctness, SSR safety, performance, a11y, security
 
 Suggested redesign loop: `seo-auditor` (baseline) → `design-engineer` (build, use `/prototype` for open questions) → `design-reviewer` + `compliance-checker` + `code-reviewer` → fix (`seo-fixer` for SEO) → `seo-auditor` again.

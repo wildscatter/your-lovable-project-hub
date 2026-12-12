@@ -1,4 +1,6 @@
+import type { MouseEvent } from "react";
 import { useParams, Link } from "react-router-dom";
+import posthog from "posthog-js";
 import { ArrowLeft, CalendarDays, User } from "lucide-react";
 import Header from "@/components/casino/Header";
 import Footer from "@/components/casino/Footer";
@@ -145,6 +147,17 @@ const BlogPost = () => {
 
           <div
             className="prose-dark"
+            onClick={(event: MouseEvent<HTMLDivElement>) => {
+              // Partner links come from the post's markdown, so track them with one delegated handler.
+              const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[rel~="sponsored"]');
+              if (link) {
+                posthog.capture("casino_affiliate_link_clicked", {
+                  location: "blog_post",
+                  post_slug: post.slug,
+                  casino_host: new URL(link.href).hostname,
+                });
+              }
+            }}
             dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }}
           />
 

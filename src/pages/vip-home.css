@@ -1,16 +1,21 @@
 /*
  * Homepage: dark luxury VIP contact page.
- * Warm charcoal, muted gold hairlines, ivory pill. Bodoni Moda for the one title, Jost for everything else.
- * Spacing runs on an 8px scale; the photo is the only large thing on the page.
+ * Cinematic charcoal: warm light behind the portrait, film grain, vignette.
+ * Champagne gold hairlines, ivory pill. Bodoni Moda for the title, Jost for everything else.
+ * One short load sequence (portrait reveal, then text and buttons), then only slow ambient light.
+ * Buttons are never hidden: they start at 35% opacity and settle within ~0.7s.
  */
 .vl {
-  --ink: #0d0c0b;
-  --lift: #1a1815;
-  --gold: #c4a86f;
-  --gold-soft: rgba(196, 168, 111, 0.34);
-  --ivory: #efe9df;
-  --mute: rgba(239, 233, 223, 0.5);
+  --ink: #0b0a09;
+  --char: #161411;
+  --gold: #c9ad78;
+  --gold-hi: #e6d3a8;
+  --gold-lo: #a88a55;
+  --gold-soft: rgba(201, 173, 120, 0.36);
+  --ivory: #f1ebe0;
+  --mute: rgba(241, 235, 224, 0.52);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
 
   position: relative;
   isolation: isolate;
@@ -24,17 +29,54 @@
   color: var(--ivory);
   font-family: "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
+  overflow: clip;
 }
 
-/* A barely-there lift of warm light behind the portrait */
-.vl::before {
-  content: "";
+/* ---------- Atmosphere ---------- */
+.vl-atmos {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
-  background: radial-gradient(42rem 34rem at 50% 46%, var(--lift), transparent 70%);
+  overflow: hidden;
+  /* depth: a lighter charcoal floor in the middle, black at the edges (vignette) */
+  background:
+    radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.78) 100%),
+    radial-gradient(70% 55% at 50% 42%, var(--char), var(--ink) 75%);
+}
+
+/* warm golden light behind the portrait, breathing very slowly */
+.vl-warm {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(1100px, 160vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background:
+    radial-gradient(closest-side, rgba(214, 170, 98, 0.16), rgba(214, 170, 98, 0.05) 45%, transparent 72%),
+    radial-gradient(closest-side at 62% 38%, rgba(180, 120, 80, 0.06), transparent 60%);
+  animation: vl-breathe 16s ease-in-out infinite alternate;
+}
+
+/* film grain: static, very faint */
+.vl-grain {
+  position: absolute;
+  inset: -50%;
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes vl-breathe {
+  from {
+    transform: scale(0.96) translate(-1%, 0);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(1.05) translate(1%, -1.5%);
+    opacity: 1;
+  }
 }
 
 .vl a {
@@ -49,24 +91,42 @@
   outline-offset: 4px;
 }
 
-/* 1. Fast bonus */
+/* ---------- 1. Fast bonus ---------- */
 .vl-fast {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   height: 38px;
-  padding: 0 18px 0 calc(18px + 0.24em);
-  border: 1px solid var(--gold-soft);
+  padding: 0 17px 0 calc(19px + 0.26em);
   border-radius: 999px;
-  color: var(--gold) !important;
+  color: var(--gold-hi) !important;
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  transition: border-color 220ms ease, background-color 220ms ease, transform 140ms var(--ease);
+  background: rgba(201, 173, 120, 0.03);
+  /* hairline outline that is brighter on top, like light catching metal */
+  box-shadow:
+    inset 0 0 0 1px var(--gold-soft),
+    inset 0 1px 0 rgba(230, 211, 168, 0.22);
+  transition:
+    background-color 260ms ease,
+    box-shadow 260ms ease,
+    transform 260ms var(--ease);
 }
 
-.vl-fast svg {
+.vl-arrow {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  overflow: hidden;
+  color: var(--gold);
+}
+
+.vl-arrow svg {
+  position: absolute;
+  inset: 0;
   width: 10px;
   height: 10px;
   fill: none;
@@ -74,14 +134,19 @@
   stroke-width: 1.3;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 220ms var(--ease);
+  transition: transform 360ms var(--ease);
+}
+
+/* the second arrow waits below-left, and slides in as the first leaves */
+.vl-arrow svg + svg {
+  transform: translate(-12px, 12px);
 }
 
 .vl-fast:active {
   transform: scale(0.97);
 }
 
-/* Main column */
+/* ---------- Main column ---------- */
 .vl-main {
   display: flex;
   flex-direction: column;
@@ -91,20 +156,41 @@
   padding: 40px 0 48px;
 }
 
-/* 2. Title */
+/* ---------- 2. Title ---------- */
 .vl-title {
-  margin: 0 -0.3em 0 0; /* cancels the trailing letter-space so the text is optically centred */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
   font-family: "Bodoni Moda", "Didot", Georgia, serif;
   font-optical-sizing: auto;
   font-size: 14px;
   font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--gold);
+  line-height: 1.2;
 }
 
-/* 3. Portrait: photo, a dark gap, then one gold hairline */
+.vl-title-text {
+  margin-right: -0.32em; /* cancels the trailing letter-space so the words sit optically centred */
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: linear-gradient(180deg, var(--gold-hi) 10%, var(--gold) 55%, var(--gold-lo));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.vl-title-line {
+  width: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-soft));
+}
+
+.vl-title-line:last-child {
+  background: linear-gradient(270deg, transparent, var(--gold-soft));
+}
+
+/* ---------- 3. Portrait ---------- */
 .vl-portrait {
   position: relative;
   flex: none;
@@ -112,15 +198,42 @@
   height: min(264px, 68vw);
   margin-top: 36px;
   border-radius: 50%;
-  background: var(--lift);
+  background: var(--char);
+  /* photo, a dark gap, a champagne hairline, then depth */
   box-shadow:
-    0 0 0 8px var(--ink),
+    0 0 0 8px rgba(11, 10, 9, 0.92),
     0 0 0 9px var(--gold-soft),
-    0 32px 64px -24px rgba(0, 0, 0, 0.9);
+    0 30px 60px -20px rgba(0, 0, 0, 0.95),
+    0 10px 24px -10px rgba(0, 0, 0, 0.8);
+}
+
+/* a second, brighter arc on the ring's upper left: where the light comes from */
+.vl-portrait::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  padding: 1px;
+  background: conic-gradient(from 200deg, transparent 0deg, rgba(240, 222, 182, 0.85) 60deg, transparent 140deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* soft warm glow behind the circle */
+.vl-halo {
+  position: absolute;
+  inset: -22%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(214, 172, 104, 0.2), rgba(214, 172, 104, 0.06) 60%, transparent);
+  pointer-events: none;
 }
 
 .vl-portrait img,
 .vl-portrait-empty {
+  position: relative;
   display: block;
   width: 100%;
   height: 100%;
@@ -129,13 +242,13 @@
   object-position: 50% 32%;
 }
 
-/* 4. Telegram */
+/* ---------- 4. Telegram ---------- */
 .vl-for {
-  margin: 48px -0.26em 0 0;
+  margin: 48px -0.28em 0 0;
   font-size: 11px;
   font-weight: 500;
   line-height: 1;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--mute);
 }
@@ -147,64 +260,166 @@
   justify-content: center;
   gap: 12px;
   height: 56px;
-  padding: 0 32px 0 18px;
+  padding: 0 32px 0 16px;
   border-radius: 999px;
-  background: var(--ivory);
-  color: #111 !important;
+  background: linear-gradient(180deg, #f6f1e8, #ebe3d5);
+  color: #15120e !important;
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 0.01em;
   white-space: nowrap;
-  box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.9);
-  transition: background-color 220ms ease, transform 140ms var(--ease);
+  /* tactile: a lit top edge, a soft inner floor, a contact shadow and a long soft shadow */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -2px 0 rgba(120, 96, 60, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.5),
+    0 18px 36px -18px rgba(0, 0, 0, 0.95),
+    0 0 0 1px rgba(201, 173, 120, 0.18);
+  transition:
+    transform 260ms var(--ease),
+    box-shadow 260ms var(--ease),
+    background-color 260ms ease;
 }
 
 .vl-tg-mark {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   flex: none;
   color: #2aabee;
+  transition: transform 360ms var(--ease);
 }
 
 .vl-tg:active {
-  transform: scale(0.98);
+  transform: translateY(0) scale(0.98);
+  transition-duration: 120ms;
 }
 
-/* 5. Footer */
+/* ---------- 5. Footer ---------- */
 .vl-foot {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 4px 8px;
   font-size: 11px;
-  letter-spacing: 0.04em;
-  color: rgba(239, 233, 223, 0.34);
+  letter-spacing: 0.05em;
+  color: rgba(241, 235, 224, 0.34);
 }
 
 .vl-foot a {
   text-decoration: underline;
-  text-decoration-color: rgba(239, 233, 223, 0.2);
+  text-decoration-color: rgba(241, 235, 224, 0.2);
   text-underline-offset: 3px;
-  transition: color 200ms ease;
+  transition: color 200ms ease, text-decoration-color 200ms ease;
 }
 
+/* ---------- Hover (pointer devices only) ---------- */
 @media (hover: hover) and (pointer: fine) {
   .vl-fast:hover {
-    border-color: var(--gold);
-    background-color: rgba(196, 168, 111, 0.07);
+    transform: translateY(-2px);
+    background-color: rgba(201, 173, 120, 0.1);
+    box-shadow:
+      inset 0 0 0 1px rgba(201, 173, 120, 0.75),
+      inset 0 1px 0 rgba(230, 211, 168, 0.35),
+      0 10px 24px -14px rgba(201, 173, 120, 0.45);
   }
-  .vl-fast:hover svg {
-    transform: translate(1px, -1px);
+  .vl-fast:hover .vl-arrow svg:first-child {
+    transform: translate(12px, -12px);
+  }
+  .vl-fast:hover .vl-arrow svg + svg {
+    transform: translate(0, 0);
   }
   .vl-tg:hover {
-    background-color: #fff;
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -2px 0 rgba(120, 96, 60, 0.12),
+      0 2px 4px rgba(0, 0, 0, 0.45),
+      0 26px 44px -18px rgba(0, 0, 0, 1),
+      0 0 0 1px rgba(201, 173, 120, 0.32);
+  }
+  .vl-tg:hover .vl-tg-mark {
+    transform: rotate(-12deg) translateX(-1px);
   }
   .vl-foot a:hover {
     color: var(--ivory);
+    text-decoration-color: var(--gold-soft);
   }
 }
 
-/* Desktop: same composition, more air and a larger portrait */
+/* ---------- Load sequence ---------- */
+@keyframes vl-reveal {
+  from {
+    clip-path: circle(0% at 50% 45%);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: circle(75% at 50% 50%);
+    opacity: 1;
+  }
+}
+
+@keyframes vl-ring {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes vl-rise {
+  from {
+    opacity: 0.35;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes vl-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.vl-portrait {
+  animation: vl-ring 900ms var(--ease) both;
+}
+
+.vl-portrait img {
+  animation: vl-reveal 1100ms var(--ease-io) 80ms both;
+}
+
+.vl-halo {
+  animation: vl-fade 1600ms ease 300ms both;
+}
+
+.vl-title,
+.vl-for {
+  animation: vl-rise 700ms var(--ease) both;
+}
+
+.vl-title {
+  animation-delay: 60ms;
+}
+
+.vl-for {
+  animation-delay: 220ms;
+}
+
+.vl-tg {
+  animation: vl-rise 700ms var(--ease) 280ms backwards;
+}
+
+.vl-fast {
+  animation: vl-rise 700ms var(--ease) 120ms backwards;
+}
+
+.vl-foot {
+  animation: vl-fade 900ms ease 400ms both;
+}
+
+.vl-atmos {
+  animation: vl-fade 1400ms ease both;
+}
+
+/* ---------- Desktop ---------- */
 @media (min-width: 768px) {
   .vl {
     padding: 36px 40px 28px;
@@ -214,15 +429,23 @@
   }
   .vl-title {
     font-size: 15px;
+    gap: 20px;
+  }
+  .vl-title-line {
+    width: 40px;
   }
   .vl-portrait {
     width: 320px;
     height: 320px;
     margin-top: 40px;
     box-shadow:
-      0 0 0 10px var(--ink),
+      0 0 0 10px rgba(11, 10, 9, 0.92),
       0 0 0 11px var(--gold-soft),
-      0 40px 80px -28px rgba(0, 0, 0, 0.9);
+      0 40px 80px -26px rgba(0, 0, 0, 0.95),
+      0 14px 30px -12px rgba(0, 0, 0, 0.8);
+  }
+  .vl-portrait::after {
+    inset: -11px;
   }
   .vl-for {
     margin-top: 56px;
@@ -230,7 +453,7 @@
   .vl-tg {
     margin-top: 18px;
     height: 58px;
-    padding: 0 36px 0 20px;
+    padding: 0 36px 0 16px;
   }
 }
 
@@ -241,7 +464,7 @@
   }
 }
 
-/* Short screens (small phones, landscape): tighten the vertical rhythm, never the tap targets */
+/* Short screens: tighten the vertical rhythm, never the tap targets */
 @media (max-height: 700px) {
   .vl-main {
     padding: 28px 0 32px;
@@ -263,15 +486,39 @@
     gap: 4px 6px;
   }
   .vl-tg {
-    padding: 0 24px 0 14px;
+    padding: 0 22px 0 12px;
     font-size: 14px;
+  }
+  .vl-title-line {
+    width: 16px;
   }
 }
 
+/* Reduced motion: no movement, a short fade only */
 @media (prefers-reduced-motion: reduce) {
+  .vl-warm {
+    animation: none;
+  }
+  .vl-portrait,
+  .vl-portrait img,
+  .vl-halo,
+  .vl-title,
+  .vl-for,
+  .vl-tg,
   .vl-fast,
-  .vl-fast svg,
-  .vl-tg {
-    transition: none;
+  .vl-foot,
+  .vl-atmos {
+    animation: vl-fade 300ms ease both;
+  }
+  .vl-fast,
+  .vl-tg,
+  .vl-tg-mark,
+  .vl-arrow svg {
+    transition: background-color 200ms ease, box-shadow 200ms ease;
+  }
+  .vl-fast:hover,
+  .vl-tg:hover,
+  .vl-tg:hover .vl-tg-mark {
+    transform: none;
   }
 }

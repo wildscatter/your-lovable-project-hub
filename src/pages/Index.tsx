@@ -29,6 +29,10 @@ function TelegramMark() {
 export default function Index() {
   return (
     <div className="vl">
+      <div className="vl-atmos" aria-hidden="true">
+        <span className="vl-warm" />
+        <span className="vl-grain" />
+      </div>
       <SEOHead
         title="WildScatter: Your VIP Manager on Telegram"
         description="Message your WildScatter VIP manager on Telegram for personal casino bonus offers. 18+ only. T&Cs apply. Play responsibly."
@@ -45,17 +49,27 @@ export default function Index() {
           onClick={() => posthog.capture("casino_affiliate_link_clicked", { location: "home_fast_bonus", casino_name: affiliateName })}
         >
           Fast bonus
-          <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-            <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
-          </svg>
+          <span className="vl-arrow" aria-hidden="true">
+            <svg viewBox="0 0 12 12" focusable="false">
+              <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
+            </svg>
+            <svg viewBox="0 0 12 12" focusable="false">
+              <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
+            </svg>
+          </span>
           <span className="sr-only"> at {affiliateName} (opens in a new tab)</span>
         </a>
       </header>
 
       <main className="vl-main">
-        <h1 className="vl-title">Your VIP manager</h1>
+        <h1 className="vl-title">
+          <span className="vl-title-line" aria-hidden="true" />
+          <span className="vl-title-text">Your VIP manager</span>
+          <span className="vl-title-line" aria-hidden="true" />
+        </h1>
 
         <div className="vl-portrait">
+          <span className="vl-halo" aria-hidden="true" />
           {profileImage ? (
             <img
               src={profileImage}
@@ -80,7 +94,7 @@ export default function Index() {
           onClick={() => posthog.capture("telegram_link_clicked", { location: "home_vip" })}
         >
           <TelegramMark />
-          Message me on Telegram
+          <span>Message me on Telegram</span>
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </main>

@@ -5,7 +5,7 @@
 import { telegramUrl } from "@/lib/telegram";
 
 /**
- * Profile photo shown in the arch. Use a 3:4 portrait (600x800) in /public/images.
+ * Profile photo shown in the circle. Use a square photo (800x800 or larger) in /public/images, face roughly centred.
  * Leave as null to show the neutral placeholder.
  */
 export const profileImage: string | null = "/images/vip-manager.webp";

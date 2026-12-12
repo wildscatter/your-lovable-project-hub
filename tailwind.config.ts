@@ -53,23 +53,11 @@ export default {
         rose: "hsl(var(--rose))",
         emerald: "hsl(var(--emerald))",
         "slate-blue": "hsl(var(--slate-blue))",
-        // Homepage (VIP manager page) palette: warm violet-black, ivory text, gold + Telegram blue actions.
         vip: {
           ink: "hsl(var(--vip-ink))",
-          surface: "hsl(var(--vip-surface))",
+          charcoal: "hsl(var(--vip-charcoal))",
           ivory: "hsl(var(--vip-ivory))",
-          mist: "hsl(var(--vip-mist))",
-          haze: "hsl(var(--vip-haze))",
-          dusk: "hsl(var(--vip-dusk))",
-          gold: {
-            DEFAULT: "hsl(var(--vip-gold))",
-            hover: "hsl(var(--vip-gold-hover))",
-            foreground: "hsl(var(--vip-gold-foreground))",
-          },
-          telegram: {
-            DEFAULT: "hsl(var(--vip-telegram))",
-            hover: "hsl(var(--vip-telegram-hover))",
-          },
+          gold: "hsl(var(--vip-gold))",
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
@@ -81,11 +69,6 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-      },
-      fontFamily: {
-        // Scoped to the homepage only (font-inter / font-fraunces); loaded from Google Fonts in index.html.
-        inter: ["Inter", "system-ui", "sans-serif"],
-        fraunces: ["Fraunces", "Georgia", "serif"],
       },
       borderRadius: {
         lg: "var(--radius)",

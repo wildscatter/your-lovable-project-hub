@@ -9,6 +9,7 @@ Claude Code loads every folder here as a skill. Type `/` in Claude Code to see t
 | `igaming-seo` | Titles, meta, canonical, JSON-LD, sitemap/prerender, internal links, Core Web Vitals for this Vite + prerender stack |
 | `funnel-cta` | Placement, look and tracking of the Telegram button and the fast bonus / VIP offer button |
 | `gambling-content-compliance` | 18+, responsible gambling, bonus terms, affiliate disclosure, claims we must never make |
+| `cro-scorecard` | Score a page or the funnel /10 for Telegram joins and bonus clicks, with persona walk-throughs (`simulate.mjs`) and PostHog |
 | `human-copywriting` | Plain, specific copy that does not read like AI slop |
 
 ## Design skills by Emil Kowalski

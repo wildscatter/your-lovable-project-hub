@@ -7,12 +7,17 @@ export interface BlogPost {
   authorBio?: string;
   image?: string;
   metaDescription?: string;
+  /** Shorter <title> for search results (keeps the H1 as `title`). */
+  seoTitle?: string;
+  /** ISO date of the last meaningful edit. */
+  updated?: string;
   content: string;
 }
 
 export const blogPosts: BlogPost[] = [
   {
     slug: "best-online-casinos-2026",
+    seoTitle: "Best Online Casinos 2026: Tested Picks | WildScatter",
     title: "Best Online Casinos 2026: Where Smart Players Are Heading This Year",
     excerpt: "After testing dozens of platforms over the past six months, here are the online casinos that genuinely earned their spot at the top in 2026.",
     date: "2026-03-10",
@@ -30,7 +35,7 @@ I've spent the first quarter of this year depositing real money, testing withdra
 
 Before I get into specifics, here's the framework I use. It hasn't changed much over the years because the fundamentals of a great casino don't really change:
 
-- **Licensing and regulation** — Is there a real authority holding them accountable? Curaçao, Malta Gaming Authority, and the UK Gambling Commission remain the gold standard
+- **Licensing and regulation** — Is there a real authority holding them accountable? The UK Gambling Commission and the Malta Gaming Authority are the strictest; a Curaçao licence is more accessible but still gives a baseline of accountability
 - **Payout speed** — If a casino takes more than 24 hours for crypto withdrawals, it's already falling behind in 2026
 - **Bonus terms that make sense** — A 500% welcome bonus means nothing if it comes with 60x wagering
 - **Game selection** — Not just quantity, but quality. I want to see top providers like Pragmatic Play, Evolution, and NetEnt
@@ -84,6 +89,7 @@ Don't just take my word for it — do your own research, start with small deposi
   },
   {
     slug: "no-deposit-casino-bonus-2026",
+    seoTitle: "No Deposit Casino Bonuses 2026: Real vs Bait | WildScatter",
     title: "No Deposit Casino Bonuses in 2026: What's Real, What's Bait",
     excerpt: "Everyone loves free money, but most no deposit bonuses come with catches. Here's how to find the ones that actually pay out.",
     date: "2026-03-05",
@@ -139,7 +145,7 @@ Based on my experience, here's the strategy that works:
 
 The casino market is competitive enough that new no deposit bonuses appear regularly. Crypto casinos in particular have gotten more generous with sign-up promotions as they compete for market share.
 
-I recommend checking [our curated casino list](https://wildscatter.com/?ref=blog-no-deposit) — we specifically verify bonus terms and flag any offers with unrealistic conditions. We also negotiate exclusive no deposit offers with several partner casinos that aren't available elsewhere.
+Before you claim anything, run the casino through [our safety checklist](/blog/how-to-choose-safe-online-casino), and compare the offer with a deposit bonus using [our welcome bonus guide](/blog/casino-welcome-bonus-guide).
 
 ## Common Scams to Avoid
 
@@ -157,6 +163,7 @@ If the casino passes your no deposit test, then consider making a deposit and cl
   },
   {
     slug: "how-to-choose-safe-online-casino",
+    seoTitle: "How to Choose a Safe Online Casino: Checklist | WildScatter",
     title: "How to Choose a Safe Online Casino: The Complete Checklist",
     excerpt: "With thousands of online casinos competing for your attention, here's exactly how to separate the trustworthy platforms from the dangerous ones.",
     date: "2026-02-25",
@@ -250,13 +257,14 @@ I know. Nobody wants to read T&Cs. But for online gambling, the terms contain cr
 
 ## Where to Find Pre-Verified Safe Casinos
 
-If you'd rather skip the legwork, [our reviewed casino list](https://wildscatter.com/?ref=blog-safe-casino) includes only platforms that pass every check on this list. We test withdrawals, verify licenses, and evaluate security infrastructure for every casino we recommend.
+Once a casino passes these checks, read the bonus terms before you deposit: [our welcome bonus guide](/blog/casino-welcome-bonus-guide) shows how to work out what an offer is really worth.
 
 But even if you use our recommendations as a starting point, I encourage you to do your own verification. The few minutes it takes to check a license could save you from a very expensive mistake.
     `,
   },
   {
     slug: "casino-welcome-bonus-guide",
+    seoTitle: "Casino Welcome Bonus Guide 2026 | WildScatter",
     title: "Casino Welcome Bonus Guide: How to Get the Most Value Without Getting Burned",
     excerpt: "Welcome bonuses can double or even triple your first deposit — but the terms matter more than the headline number. Here's what experienced players know.",
     date: "2026-02-15",
@@ -330,7 +338,7 @@ The industry has evolved, and the best casinos are now offering:
 
 ## Casinos With the Fairest Welcome Bonuses
 
-I specifically look for casinos that combine generous headline numbers with reasonable terms. [Our recommended casinos](https://wildscatter.com/?ref=blog-welcome-bonus) are selected partly based on bonus fairness — because a great-looking bonus with terrible terms is worse than no bonus at all.
+I specifically look for casinos that combine generous headline numbers with reasonable terms. A great-looking bonus with terrible terms is worse than no bonus at all. If you want to try a casino without depositing first, see [how no deposit bonuses really work](/blog/no-deposit-casino-bonus-2026).
 
 Here are some standouts:
 
@@ -359,6 +367,7 @@ If you're a casual player or new to online casinos, welcome bonuses are usually 
   },
   {
     slug: "what-is-vip-casino-program",
+    seoTitle: "What Is a VIP Casino Program? | WildScatter",
     title: "What Is a VIP Casino Program? The Insider's Guide to Loyalty Rewards",
     excerpt: "VIP casino programs promise exclusive perks and better odds — but who actually benefits, and how do you know if you qualify?",
     date: "2026-02-05",
@@ -465,7 +474,7 @@ The best approach is to let VIP status come naturally from play you'd do anyway.
 
 Every player is different. A casual player who deposits $100/month will have a very different VIP experience than someone depositing $10,000/month. The right program is one that rewards your natural playing level without pressuring you to increase it.
 
-[Browse our casino reviews](https://wildscatter.com/?ref=blog-vip-program) where we evaluate VIP programs as part of our comprehensive assessment. We look at tier requirements, rakeback rates, bonus terms, and real player feedback to help you find the program that genuinely fits your style.
+Compare tier requirements, rakeback rates and bonus terms before you commit to one casino. [Our 2026 casino picks](/blog/best-online-casinos-2026) cover what to look for, and [our safety checklist](/blog/how-to-choose-safe-online-casino) helps you rule out the risky ones.
 
 ## Final Thought
 

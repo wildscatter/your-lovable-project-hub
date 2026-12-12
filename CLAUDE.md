@@ -12,6 +12,7 @@ Affiliate iGaming funnel site (wildscatter.com). Every public page should help a
 ## Commands
 
 - `npm run dev` · `npm run build` · `npm run lint` · `npm test`
+- `npm run seo:check`: SEO check of the prerendered `dist/` (run after `npm run build`; fails on SEO errors)
 
 ## Key files
 
@@ -35,10 +36,11 @@ Project skills and Emil Kowalski's design skills live in `.claude/skills/` (see 
 
 - `design-engineer`: builds/polishes UI with Emil's skills
 - `design-reviewer`: strict read-only design/UX/funnel review
-- `seo-auditor`: technical + on-page SEO audit of the prerendered output
+- `seo-auditor`: technical + on-page SEO audit of the prerendered output (read-only)
+- `seo-fixer`: applies SEO fixes from an audit, then re-runs `npm run seo:check`
 - `conversion-copywriter`: hero, CTA, Telegram and bonus microcopy
 - `casino-content-writer`: blog posts, bonus guides, reviews, FAQs
 - `compliance-checker`: responsible gambling / advertising check
 - `code-reviewer`: correctness, SSR safety, performance, a11y, security
 
-Suggested redesign loop: `seo-auditor` (baseline) → `design-engineer` (build, use `/prototype` for open questions) → `design-reviewer` + `compliance-checker` + `code-reviewer` → fix → `seo-auditor` again.
+Suggested redesign loop: `seo-auditor` (baseline) → `design-engineer` (build, use `/prototype` for open questions) → `design-reviewer` + `compliance-checker` + `code-reviewer` → fix (`seo-fixer` for SEO) → `seo-auditor` again.

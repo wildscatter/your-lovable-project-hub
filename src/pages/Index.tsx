@@ -2,14 +2,27 @@ import posthog from "posthog-js";
 import SEOHead from "@/components/SEOHead";
 import { blogPosts } from "@/data/blogPosts";
 import { affiliateName, affiliateUrl, profileImage, telegramUrl } from "@/config/vipPage";
-import "./vip-home.css";
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "WildScatter",
-  url: "https://wildscatter.com",
-  description: "Casino bonus offers from your personal VIP manager on Telegram",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://wildscatter.com/#org",
+      name: "WildScatter",
+      url: "https://wildscatter.com/",
+      logo: "https://wildscatter.com/wildscatter-icon.png",
+      email: "contact@wildscatter.com",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://wildscatter.com/#website",
+      name: "WildScatter",
+      url: "https://wildscatter.com/",
+      description: "Casino bonus offers from your personal VIP manager on Telegram, plus guides to bonuses and safe casinos.",
+      publisher: { "@id": "https://wildscatter.com/#org" },
+    },
+  ],
 };
 
 // React 18.3 warns on camelCase `fetchPriority`; the lowercase attribute passes straight through to the HTML.
@@ -39,7 +52,7 @@ export default function Index() {
       </div>
       <SEOHead
         title="WildScatter: Your VIP Manager on Telegram"
-        description="Message your WildScatter VIP manager on Telegram for personal casino bonus offers. 18+ only. T&Cs apply. Play responsibly."
+        description="Message the WildScatter VIP manager on Telegram for personal casino bonus codes, plus guides to bonuses and safe casinos. 18+. T&Cs apply. Play responsibly."
         canonical="https://wildscatter.com/"
         jsonLd={websiteJsonLd}
       />
@@ -77,7 +90,7 @@ export default function Index() {
           {profileImage ? (
             <img
               src={profileImage}
-              alt="Your VIP manager"
+              alt="Portrait of the WildScatter VIP manager"
               width={800}
               height={800}
               loading="eager"

@@ -21,7 +21,6 @@ export default function Header() {
             <nav aria-label="Main navigation" className="mt-8 flex flex-col gap-2">
               {[
                 ["/", "Home"],
-                ["/#vip-bonuses", "VIP bonuses"],
                 ["/blog", "Blog"],
                 ["/about", "About"],
                 ["/support", "Support"],

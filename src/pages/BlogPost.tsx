@@ -1,4 +1,4 @@
-import type { MouseEvent } from "react";
+import { Fragment, type MouseEvent } from "react";
 import { useParams, Link } from "react-router-dom";
 import posthog from "posthog-js";
 import { ArrowLeft, CalendarDays, User } from "lucide-react";
@@ -7,6 +7,15 @@ import Footer from "@/components/casino/Footer";
 import { blogPosts, EDITORIAL_TEAM } from "@/data/blogPosts";
 import NotFound from "./NotFound";
 import SEOHead, { DEFAULT_OG_IMAGE } from "@/components/SEOHead";
+import TelegramBonusBox, { MobileCTABar } from "@/components/casino/TelegramBonusBox";
+
+/** "intro … ## A … ## B …" → ["intro … ## A …", "## B …"]; one part if there is no second heading. */
+const splitAfterFirstSection = (content: string): string[] => {
+  const headings = [...content.matchAll(/^## /gm)];
+  if (headings.length < 2) return [content];
+  const at = headings[1].index ?? content.length;
+  return [content.slice(0, at), content.slice(at)];
+};
 
 const linkify = (text: string) =>
   text.replace(
@@ -96,8 +105,23 @@ const BlogPost = () => {
     ],
   };
 
+  // Partner links come from the post's markdown, so track them with one delegated handler.
+  const trackPartnerClick = (event: MouseEvent<HTMLDivElement>) => {
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[rel~="sponsored"]');
+    if (link) {
+      posthog.capture("casino_affiliate_link_clicked", {
+        location: "blog_post",
+        post_slug: post.slug,
+        casino_host: new URL(link.href).hostname,
+      });
+    }
+  };
+
+  // Split after the first section so the Telegram/bonus box sits where a reader decides to stay or leave.
+  const contentParts = splitAfterFirstSection(post.content);
+
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background pb-20 sm:pb-0">
       <SEOHead
         title={post.seoTitle ?? `${post.title} | WildScatter`}
         description={post.metaDescription || post.excerpt}
@@ -145,21 +169,17 @@ const BlogPost = () => {
             <a href="/responsible-gambling" className="text-primary hover:underline">Play responsibly</a>.
           </p>
 
-          <div
-            className="prose-dark"
-            onClick={(event: MouseEvent<HTMLDivElement>) => {
-              // Partner links come from the post's markdown, so track them with one delegated handler.
-              const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[rel~="sponsored"]');
-              if (link) {
-                posthog.capture("casino_affiliate_link_clicked", {
-                  location: "blog_post",
-                  post_slug: post.slug,
-                  casino_host: new URL(link.href).hostname,
-                });
-              }
-            }}
-            dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }}
-          />
+          {contentParts.map((part, index) => (
+            <Fragment key={index}>
+              {index === 1 && <TelegramBonusBox location="blog_inline" />}
+              <div
+                className="prose-dark"
+                onClick={trackPartnerClick}
+                dangerouslySetInnerHTML={{ __html: renderMarkdown(part) }}
+              />
+            </Fragment>
+          ))}
+          <TelegramBonusBox location="blog_end" />
 
           {/* Author Bio */}
           {post.author && post.authorBio && (
@@ -196,6 +216,7 @@ const BlogPost = () => {
         </article>
       </main>
       <Footer />
+      <MobileCTABar location="blog_sticky" />
     </div>
   );
 };

@@ -105,13 +105,13 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  height: 38px;
-  padding: 0 17px 0 calc(19px + 0.26em);
+  height: 46px;
+  padding: 0 20px 0 calc(22px + 0.2em);
   border-radius: 999px;
   color: var(--gold) !important;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   background: rgba(255, 255, 255, 0.12);
   /* hairline outline that is brighter on top, like light catching metal */
@@ -122,6 +122,11 @@
     background-color 260ms ease,
     box-shadow 260ms ease,
     transform 260ms var(--ease);
+}
+
+.vl-fast-casino {
+  letter-spacing: 0.08em;
+  opacity: 0.85;
 }
 
 .vl-arrow {
@@ -247,14 +252,15 @@
 }
 
 /* ---------- 4. Telegram ---------- */
-.vl-for {
-  margin: 48px -0.28em 0 0;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--mute);
+/* One plain sentence: what the visitor gets by tapping */
+.vl-lede {
+  max-width: 300px;
+  margin: 40px 0 0;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: #fff;
+  text-wrap: balance;
 }
 
 .vl-tg {
@@ -450,7 +456,7 @@
 }
 
 .vl-title,
-.vl-for {
+.vl-lede {
   animation: vl-rise 700ms var(--ease) both;
 }
 
@@ -458,7 +464,7 @@
   animation-delay: 60ms;
 }
 
-.vl-for {
+.vl-lede {
   animation-delay: 220ms;
 }
 
@@ -506,7 +512,7 @@
     inset: -12px;
     padding: 5px;
   }
-  .vl-for {
+  .vl-lede {
     margin-top: 56px;
   }
   .vl-tg {
@@ -533,7 +539,7 @@
     height: min(208px, 60vw);
     margin-top: 28px;
   }
-  .vl-for {
+  .vl-lede {
     margin-top: 36px;
   }
 }
@@ -564,7 +570,7 @@
   .vl-portrait img,
   .vl-halo,
   .vl-title,
-  .vl-for,
+  .vl-lede,
   .vl-tg,
   .vl-fast,
   .vl-foot,

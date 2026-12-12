@@ -65,7 +65,7 @@ export default function Index() {
           rel="sponsored nofollow noopener"
           onClick={() => posthog.capture("casino_affiliate_link_clicked", { location: "home_fast_bonus", casino_name: affiliateName })}
         >
-          Fast bonus
+          Fast bonus <span className="vl-fast-casino">· {affiliateName}</span>
           <span className="vl-arrow" aria-hidden="true">
             <svg viewBox="0 0 12 12" focusable="false">
               <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
@@ -74,7 +74,7 @@ export default function Index() {
               <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
             </svg>
           </span>
-          <span className="sr-only"> at {affiliateName} (opens in a new tab)</span>
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </header>
 
@@ -102,7 +102,7 @@ export default function Index() {
           )}
         </div>
 
-        <p className="vl-for">For bonuses:</p>
+        <p className="vl-lede">I send personal casino bonus codes on Telegram. Free to ask, 18+ only.</p>
         <a
           className="vl-tg"
           href={telegramUrl}

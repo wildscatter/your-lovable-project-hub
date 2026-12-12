@@ -2,9 +2,9 @@ import { useParams, Link } from "react-router-dom";
 import { ArrowLeft, CalendarDays, User } from "lucide-react";
 import Header from "@/components/casino/Header";
 import Footer from "@/components/casino/Footer";
-import { blogPosts } from "@/data/blogPosts";
+import { blogPosts, EDITORIAL_TEAM } from "@/data/blogPosts";
 import NotFound from "./NotFound";
-import SEOHead from "@/components/SEOHead";
+import SEOHead, { DEFAULT_OG_IMAGE } from "@/components/SEOHead";
 
 const linkify = (text: string) =>
   text.replace(
@@ -13,7 +13,7 @@ const linkify = (text: string) =>
       const url = new URL(href, "https://wildscatter.com");
       if (!["https:", "http:"].includes(url.protocol)) return label;
       const external = url.origin !== "https://wildscatter.com";
-      const attributes = external ? ' target="_blank" rel="noopener noreferrer sponsored"' : "";
+      const attributes = external ? ' target="_blank" rel="sponsored nofollow noopener"' : "";
       const safeHref = href.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
       return `<a href="${safeHref}"${attributes} class="text-primary font-semibold hover:underline">${label}</a>`;
     }
@@ -28,13 +28,18 @@ const renderMarkdown = (content: string) => {
     .split("\n\n")
     .map((block) => {
       const trimmed = block.trim();
-      if (trimmed.startsWith("### "))
-        return `<h3 class="text-lg sm:text-xl font-bold text-foreground mt-6 sm:mt-8 mb-3">${trimmed.slice(4)}</h3>`;
+      if (trimmed.startsWith("### ")) {
+        // "### Heading\nparagraph": only the first line is the heading.
+        const [heading, ...rest] = trimmed.split("\n");
+        const h3 = `<h3 class="text-lg sm:text-xl font-bold text-foreground mt-6 sm:mt-8 mb-3">${heading.slice(4)}</h3>`;
+        const body = rest.join(" ").trim();
+        return body ? `${h3}<p class="text-sm sm:text-base text-muted-foreground leading-relaxed my-4">${boldify(body)}</p>` : h3;
+      }
       if (trimmed.startsWith("## "))
         return `<h2 class="text-xl sm:text-2xl font-bold text-primary mt-8 sm:mt-10 mb-4">${trimmed.slice(3)}</h2>`;
       if (trimmed.startsWith("- ") || trimmed.startsWith("1. ")) {
         const items = trimmed.split("\n").map((line) => {
-          const text = line.replace(/^[-\d]+[.)]\s*/, "");
+          const text = line.replace(/^(?:-|\d+[.)])\s*/, "");
           return `<li class="text-muted-foreground leading-relaxed">${boldify(text)}</li>`;
         });
         const tag = trimmed.startsWith("1.") ? "ol" : "ul";
@@ -52,29 +57,49 @@ const BlogPost = () => {
 
   if (!post) return <NotFound />;
 
+  const url = `https://wildscatter.com/blog/${post.slug}`;
+  const updated = post.updated ?? post.date;
+  const related = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
   const articleJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": post.title,
-    "description": post.metaDescription || post.excerpt,
-    "author": {
-      "@type": "Person",
-      "name": post.author || "WildScatter Team"
-    },
-    "datePublished": post.date,
-    "dateModified": post.date,
-    "publisher": {
-      "@type": "Organization",
-      "name": "WildScatter"
-    }
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: post.title,
+        description: post.metaDescription || post.excerpt,
+        mainEntityOfPage: url,
+        image: [DEFAULT_OG_IMAGE],
+        author:
+          !post.author || post.author === EDITORIAL_TEAM
+            ? { "@type": "Organization", name: EDITORIAL_TEAM, url: "https://wildscatter.com/about" }
+            : { "@type": "Person", name: post.author },
+        datePublished: `${post.date}T00:00:00Z`,
+        dateModified: `${updated}T00:00:00Z`,
+        publisher: {
+          "@type": "Organization",
+          "@id": "https://wildscatter.com/#org",
+          name: "WildScatter",
+          url: "https://wildscatter.com/",
+          logo: { "@type": "ImageObject", url: "https://wildscatter.com/wildscatter-icon.png" },
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://wildscatter.com/" },
+          { "@type": "ListItem", position: 2, name: "Blog", item: "https://wildscatter.com/blog" },
+          { "@type": "ListItem", position: 3, name: post.title, item: url },
+        ],
+      },
+    ],
   };
 
   return (
     <div className="min-h-screen bg-background">
       <SEOHead
-        title={`${post.title} | WildScatter`}
+        title={post.seoTitle ?? `${post.title} | WildScatter`}
         description={post.metaDescription || post.excerpt}
-        canonical={`https://wildscatter.com/blog/${post.slug}`}
+        canonical={url}
         type="article"
         jsonLd={articleJsonLd}
       />
@@ -112,6 +137,12 @@ const BlogPost = () => {
             )}
           </div>
 
+          <p className="-mt-4 mb-8 rounded-lg border border-border bg-card px-4 py-3 text-xs sm:text-sm text-muted-foreground">
+            {updated !== post.date && <>Last updated <time dateTime={updated}>{updated}</time>. </>}
+            We may earn a commission if you sign up through partner links on this page. This doesn't change what we write. 18+. T&amp;Cs apply.{" "}
+            <a href="/responsible-gambling" className="text-primary hover:underline">Play responsibly</a>.
+          </p>
+
           <div
             className="prose-dark"
             dangerouslySetInnerHTML={{ __html: renderMarkdown(post.content) }}
@@ -129,6 +160,17 @@ const BlogPost = () => {
               </div>
             </div>
           )}
+
+          <nav aria-label="More guides" className="mt-10 sm:mt-12">
+            <h2 className="text-lg sm:text-xl font-bold text-foreground mb-4">More guides</h2>
+            <ul className="space-y-3">
+              {related.map((p) => (
+                <li key={p.slug}>
+                  <a href={`/blog/${p.slug}`} className="text-primary font-semibold hover:underline">{p.title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <div className="mt-10 sm:mt-12 pt-6 sm:pt-8 border-t border-border">
             <Link

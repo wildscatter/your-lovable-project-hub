@@ -2,29 +2,34 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import posthog from "posthog-js";
 import "./index.css";
+// Homepage styles ship in the entry CSS (linked in <head>) so the prerendered page paints styled.
+import "./pages/vip-home.css";
 
-const posthogToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
-const posthogHost = import.meta.env.VITE_PUBLIC_POSTHOG_HOST;
-if (posthogToken && posthogHost) {
-  posthog.init(posthogToken, {
-    api_host: posthogHost,
-    defaults: "2025-05-24",
-    // Autocapture uncaught errors (window.onerror / unhandledrejection) as $exception events.
-    capture_exceptions: true,
-    // Structured logs via posthog.logger only; console output is not forwarded.
-    logs: {
-      serviceName: "casino-web",
-      environment: import.meta.env.MODE,
-    },
-  });
-  posthog.logger.info("app booted", { path: window.location.pathname });
-} else if (import.meta.env.DEV) {
-  const missing = !posthogToken ? "VITE_PUBLIC_POSTHOG_PROJECT_TOKEN" : "VITE_PUBLIC_POSTHOG_HOST";
-  console.error(
-    new Error(
-      `${missing} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once ${missing} is configured`,
-    ),
-  );
+// Analytics starts after the page hydrates (see below), so the route code loads first.
+function initAnalytics() {
+  const posthogToken = import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN;
+  const posthogHost = import.meta.env.VITE_PUBLIC_POSTHOG_HOST;
+  if (posthogToken && posthogHost) {
+    posthog.init(posthogToken, {
+      api_host: posthogHost,
+      defaults: "2025-05-24",
+      // Autocapture uncaught errors (window.onerror / unhandledrejection) as $exception events.
+      capture_exceptions: true,
+      // Structured logs via posthog.logger only; console output is not forwarded.
+      logs: {
+        serviceName: "casino-web",
+        environment: import.meta.env.MODE,
+      },
+    });
+    posthog.logger.info("app booted", { path: window.location.pathname });
+  } else if (import.meta.env.DEV) {
+    const missing = !posthogToken ? "VITE_PUBLIC_POSTHOG_PROJECT_TOKEN" : "VITE_PUBLIC_POSTHOG_HOST";
+    console.error(
+      new Error(
+        `${missing} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once ${missing} is configured`,
+      ),
+    );
+  }
 }
 
 const root = document.getElementById("root")!;
@@ -37,4 +42,6 @@ appModule.then(({ default: App }) => {
   } else {
     createRoot(root).render(app);
   }
+  // Analytics starts after hydration so it doesn't delay the page becoming interactive.
+  initAnalytics();
 });

@@ -5,12 +5,12 @@ import { Mail, Clock, MessageCircle } from "lucide-react";
 
 const Support = () => (
   <div className="min-h-screen bg-background">
-    <SEOHead title="Contact WildScatter" description="Contact WildScatter about reviews, corrections, partnerships and general questions." canonical="https://wildscatter.com/support" />
+    <SEOHead title="Contact WildScatter: Corrections, Partnerships, Support" description="Email WildScatter about article corrections, partnerships, bonus questions or responsible gambling help. Find out what to include so we can reply quickly." canonical="https://wildscatter.com/support" />
     <Header />
     <main className="py-8 sm:py-12 md:py-20">
       <div className="container mx-auto px-4 max-w-3xl">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-2 sm:mb-3">Support 24/7</h1>
-        <p className="text-muted-foreground text-sm sm:text-base mb-8 sm:mb-10">We're here to help around the clock. Reach out anytime.</p>
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-2 sm:mb-3">Contact WildScatter</h1>
+        <p className="text-muted-foreground text-sm sm:text-base mb-8 sm:mb-10">Questions about an article, a bonus, a correction or a partnership? Email us and a person will read it.</p>
 
         <div className="grid gap-4 sm:gap-6 sm:grid-cols-2">
           <div className="rounded-xl border border-primary/20 bg-primary/5 p-5 sm:p-6 flex flex-col items-center text-center gap-3">
@@ -22,14 +22,15 @@ const Support = () => (
             >
               contact@wildscatter.com
             </a>
-            <p className="text-xs text-muted-foreground">We typically respond within a few hours</p>
+            <p className="text-xs text-muted-foreground">We reply as soon as we can</p>
           </div>
 
           <div className="rounded-xl border border-border bg-card p-5 sm:p-6 flex flex-col items-center text-center gap-3">
             <Clock className="h-8 w-8 text-primary" />
-            <h2 className="text-base sm:text-lg font-semibold text-foreground">Available 24/7</h2>
+            <h2 className="text-base sm:text-lg font-semibold text-foreground">Reply times</h2>
             <p className="text-sm text-muted-foreground">
-              Our support team is available around the clock, 7 days a week
+              {/* TODO(verify): add the real reply time once confirmed. */}
+              We read every message and reply as soon as we can
             </p>
           </div>
         </div>

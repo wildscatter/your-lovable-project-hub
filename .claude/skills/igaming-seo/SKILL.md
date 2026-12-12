@@ -55,4 +55,4 @@ Gambling is "Your Money or Your Life" content, so trust signals rank:
 
 ## Before you finish
 
-Run `npm run build` and open the generated `dist/<route>.html`: check the `<title>`, description, canonical, JSON-LD and that the main content is present as HTML. Confirm the route is in `dist/sitemap.xml`.
+Run `npm run build && npm run seo:check` (fails on missing/duplicate titles, wrong canonicals, icon OG images, broken JSON-LD, affiliate links without `sponsored nofollow`, utility pages in the sitemap). Then open the generated `dist/<route>.html`: check the `<title>`, description, canonical, JSON-LD and that the main content is present as HTML. Confirm the route is in `dist/sitemap.xml`.

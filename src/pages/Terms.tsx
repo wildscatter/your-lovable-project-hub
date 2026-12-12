@@ -6,7 +6,7 @@ const Terms = () => (
   <div className="min-h-screen bg-background">
     <SEOHead
       title="Terms & Conditions | WildScatter"
-      description="WildScatter terms and conditions. Read our terms of use, affiliate disclosure, and website usage policies."
+      description="WildScatter terms of use: who may use the site (18+), how our affiliate links work, the limits of our casino information and your responsibilities."
       canonical="https://wildscatter.com/terms"
     />
     <Header />

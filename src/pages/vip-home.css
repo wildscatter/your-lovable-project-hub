@@ -6,17 +6,22 @@
  * Buttons are never hidden: they start at 35% opacity and settle within ~0.7s.
  */
 .vl {
-  /* Official palette. Everything else is one of these at an opacity. */
-  --ink: #111111; /* Luxury Black */
-  --gold: #d6b36a; /* Champagne Gold */
-  --ivory: #f4f0e8; /* Warm White */
+  /* Story-style palette: the familiar purple, pink and orange of a social story, with white on top */
+  --story-1: #5b2be0; /* violet */
+  --story-2: #c13584; /* magenta */
+  --story-3: #f56040; /* coral */
+  --story-4: #fcaf45; /* amber */
+  --ink: #1a1020; /* dark text on light buttons */
+  --gold: #ffffff; /* headings, outlines (was gold) */
+  --ivory: #ffffff;
   --tg: #229ed9; /* Telegram Blue */
-  --trust: #2563eb; /* Trust Blue: focus and interaction hints */
-  --teal: #16a085; /* Trust Teal: secondary trust accent */
-
-  --char: #1b1b1b; /* charcoal variation of Luxury Black */
-  --gold-soft: rgba(214, 179, 106, 0.38);
-  --mute: rgba(244, 240, 232, 0.5);
+  --badge: #ff3040; /* notification red */
+  --trust: #ffffff;
+  --teal: rgba(255, 255, 255, 0.8);
+  --gap: transparent;
+  --char: rgba(255, 255, 255, 0.12);
+  --gold-soft: rgba(255, 255, 255, 0.6);
+  --mute: rgba(255, 255, 255, 0.82);
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-io: cubic-bezier(0.77, 0, 0.175, 1);
 
@@ -28,7 +33,7 @@
   grid-template-rows: auto 1fr auto;
   justify-items: center;
   padding: max(24px, env(safe-area-inset-top)) 24px max(20px, env(safe-area-inset-bottom));
-  background: var(--ink);
+  background: var(--story-2);
   color: var(--ivory);
   font-family: "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -44,8 +49,8 @@
   overflow: hidden;
   /* depth: a lighter charcoal floor in the middle, black at the edges (vignette) */
   background:
-    radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.72) 100%),
-    radial-gradient(70% 55% at 50% 42%, var(--char), var(--ink) 75%);
+    radial-gradient(130% 100% at 50% 45%, transparent 55%, rgba(40, 0, 50, 0.28) 100%),
+    linear-gradient(160deg, var(--story-1) 0%, var(--story-2) 42%, var(--story-3) 76%, var(--story-4) 100%);
 }
 
 /* warm golden light behind the portrait, breathing very slowly */
@@ -57,7 +62,7 @@
   aspect-ratio: 1;
   translate: -50% -50%;
   background:
-    radial-gradient(closest-side, rgba(214, 179, 106, 0.13), rgba(214, 179, 106, 0.04) 45%, transparent 72%),
+    radial-gradient(closest-side, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.06) 45%, transparent 72%),
     radial-gradient(closest-side at 62% 38%, rgba(244, 240, 232, 0.025), transparent 60%);
   animation: vl-breathe 16s ease-in-out infinite alternate;
 }
@@ -66,7 +71,7 @@
 .vl-grain {
   position: absolute;
   inset: -50%;
-  opacity: 0.07;
+  opacity: 0.05;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
@@ -108,11 +113,11 @@
   font-weight: 500;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  background: rgba(214, 179, 106, 0.03);
+  background: rgba(255, 255, 255, 0.12);
   /* hairline outline that is brighter on top, like light catching metal */
   box-shadow:
     inset 0 0 0 1px var(--gold-soft),
-    inset 0 1px 0 rgba(214, 179, 106, 0.22);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
   transition:
     background-color 260ms ease,
     box-shadow 260ms ease,
@@ -197,23 +202,23 @@
   height: min(264px, 68vw);
   margin-top: 36px;
   border-radius: 50%;
-  background: var(--char);
+  background: rgba(255, 255, 255, 0.15);
   /* photo, a dark gap, a champagne hairline, then depth */
   box-shadow:
-    0 0 0 8px var(--ink),
-    0 0 0 9px var(--gold-soft),
-    0 30px 60px -20px rgba(0, 0, 0, 0.95),
-    0 10px 24px -10px rgba(0, 0, 0, 0.8);
+    0 0 0 5px #fff,
+    0 30px 60px -20px rgba(60, 0, 60, 0.45),
+    0 10px 24px -10px rgba(60, 0, 60, 0.3);
 }
 
 /* a second, brighter arc on the ring's upper left: where the light comes from */
 .vl-portrait::after {
   content: "";
   position: absolute;
-  inset: -9px;
+  inset: -10px;
   border-radius: 50%;
-  padding: 1px;
-  background: conic-gradient(from 200deg, transparent 0deg, rgba(214, 179, 106, 0.95) 60deg, transparent 140deg, transparent 360deg);
+  padding: 4px;
+  /* the familiar story ring */
+  background: conic-gradient(from 200deg, var(--story-4), var(--story-3), var(--story-2), var(--story-1), var(--story-2), var(--story-4));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -226,7 +231,7 @@
   inset: -22%;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(214, 179, 106, 0.16), rgba(214, 179, 106, 0.05) 60%, transparent);
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05) 60%, transparent);
   pointer-events: none;
 }
 
@@ -271,13 +276,43 @@
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
     inset 0 -2px 0 rgba(17, 17, 17, 0.08),
-    0 1px 2px rgba(0, 0, 0, 0.5),
-    0 18px 36px -18px rgba(0, 0, 0, 0.95),
-    0 0 0 1px rgba(214, 179, 106, 0.2);
+    0 1px 2px rgba(60, 0, 60, 0.25),
+    0 18px 36px -18px rgba(60, 0, 60, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.2);
   transition:
     transform 260ms var(--ease),
     box-shadow 260ms var(--ease),
     background-color 260ms ease;
+}
+
+/* Badge on the Telegram button: a notification-style pill with a true label, never a fake unread count */
+.vl-tg {
+  position: relative;
+}
+
+.vl-badge {
+  position: absolute;
+  top: -9px;
+  right: -6px;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--badge);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 0 2px #fff, 0 6px 14px -6px rgba(60, 0, 60, 0.6);
+  animation: vl-pop 520ms var(--ease) 700ms backwards;
+}
+
+@keyframes vl-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
 }
 
 .vl-tg-mark {
@@ -301,7 +336,7 @@
   gap: 4px 8px;
   font-size: 11px;
   letter-spacing: 0.05em;
-  color: rgba(244, 240, 232, 0.36);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .vl-foot a {
@@ -315,11 +350,11 @@
 @media (hover: hover) and (pointer: fine) {
   .vl-fast:hover {
     transform: translateY(-2px);
-    background-color: rgba(214, 179, 106, 0.1);
+    background-color: rgba(255, 255, 255, 0.1);
     box-shadow:
-      inset 0 0 0 1px rgba(214, 179, 106, 0.8),
-      inset 0 1px 0 rgba(214, 179, 106, 0.35),
-      0 10px 24px -14px rgba(214, 179, 106, 0.4);
+      inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 10px 24px -14px rgba(255, 255, 255, 0.4);
   }
   .vl-fast:hover .vl-arrow svg:first-child {
     transform: translate(12px, -12px);
@@ -332,8 +367,8 @@
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.8),
       inset 0 -2px 0 rgba(34, 158, 217, 0.35),
-      0 2px 4px rgba(0, 0, 0, 0.45),
-      0 26px 44px -18px rgba(0, 0, 0, 1),
+      0 2px 4px rgba(60, 0, 60, 0.25),
+      0 26px 44px -18px rgba(60, 0, 60, 0.7),
       0 0 0 1px rgba(34, 158, 217, 0.45);
   }
   .vl-tg:hover .vl-tg-mark {
@@ -438,13 +473,13 @@
     height: 320px;
     margin-top: 40px;
     box-shadow:
-      0 0 0 10px var(--ink),
-      0 0 0 11px var(--gold-soft),
-      0 40px 80px -26px rgba(0, 0, 0, 0.95),
-      0 14px 30px -12px rgba(0, 0, 0, 0.8);
+      0 0 0 6px #fff,
+      0 40px 80px -26px rgba(60, 0, 60, 0.45),
+      0 14px 30px -12px rgba(60, 0, 60, 0.3);
   }
   .vl-portrait::after {
-    inset: -11px;
+    inset: -12px;
+    padding: 5px;
   }
   .vl-for {
     margin-top: 56px;
@@ -506,6 +541,7 @@
   .vl-tg,
   .vl-fast,
   .vl-foot,
+  .vl-badge,
   .vl-atmos {
     animation: vl-fade 300ms ease both;
   }

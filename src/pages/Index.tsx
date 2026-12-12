@@ -95,6 +95,7 @@ export default function Index() {
         >
           <TelegramMark />
           <span>Message me on Telegram</span>
+          <span className="vl-badge" aria-hidden="true">Bonus codes</span>
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </main>

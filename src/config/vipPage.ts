@@ -4,11 +4,14 @@
  */
 import { telegramUrl } from "@/lib/telegram";
 
-/**
- * Profile photo shown in the circle. Use a square photo (800x800 or larger) in /public/images, face roughly centred.
- * Leave as null to show the neutral placeholder.
- */
-export const profileImage: string | null = "/images/vip-manager.webp";
+/** Small round avatar in the post header. Square image (160x160 or larger) in /public/images. null shows a placeholder. */
+export const avatarImage: string | null = "/images/vip-avatar.webp";
+
+/** The main post photo. Portrait 4:5 (e.g. 1080x1350, at least 640x800) in /public/images. null shows a placeholder. */
+export const postImage: string | null = "/images/vip-post.webp";
+
+/** Name shown in the post header and caption. */
+export const username = "vip.manager";
 
 /** "FAST BONUS" button target. Replace with your current affiliate link. */
 export const affiliateUrl = "https://cybetplay.com/tw4at7jqi";

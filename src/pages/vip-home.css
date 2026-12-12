@@ -1,264 +1,352 @@
 /*
- * Homepage: a private members' club calling card.
- * Flat club green, ivory type, one brass hairline. No gradients, glows or glass.
- * Didone display (Bodoni Moda) + geometric sans (Jost): the classic fashion-house pairing.
+ * Homepage: one social-style post from the VIP manager.
+ * Feed proportions (470px column, 4:5 photo, 14px text), system fonts, thin separators.
+ * One Telegram action in the caption, one quiet Fast bonus link in the header.
  */
-.vp {
-  --green: #13291f;
-  --ivory: #efe9dd;
-  --sage: #9fb09c;
-  --brass: #b8975a;
-  --line: rgba(239, 233, 221, 0.2);
+.ip {
+  --ink: #111;
+  --muted: #737373;
+  --line: #e6e6e6;
+  --paper: #fff;
+  --feed: #fafafa;
+  --tg: #2aabee;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
 
   min-height: 100vh;
   min-height: 100svh;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  background: var(--green);
-  color: var(--ivory);
-  font-family: "Jost", "Futura", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 18px;
   -webkit-font-smoothing: antialiased;
-  padding: max(18px, env(safe-area-inset-top)) 24px max(18px, env(safe-area-inset-bottom));
 }
 
-.vp a {
+.ip a {
   color: inherit;
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Top: the fast bonus, small and quiet */
-.vp-top {
+.ip button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ip-feed {
+  width: 100%;
+  max-width: 470px;
+  margin: 0 auto;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+
+.ip-post {
+  background: var(--paper);
+}
+
+/* Header row: avatar, name + seal, Fast bonus, more */
+.ip-head {
   display: flex;
-  justify-content: center;
-}
-
-.vp-fast {
-  display: inline-flex;
   align-items: center;
-  height: 36px;
-  padding: 0 16px;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  transition: border-color 200ms ease, background-color 200ms ease, transform 140ms var(--ease);
+  gap: 10px;
+  height: 56px;
+  padding: 0 12px;
 }
 
-.vp-fast:active {
-  transform: scale(0.97);
-}
-
-/* Main */
-.vp-main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 28px 0 32px;
-}
-
-/* The photo sits in a brass hairline, like a print in a passe-partout */
-.vp-photo {
-  position: relative;
+.ip-avatar {
   flex: none;
-  width: min(252px, 64vw);
-  height: min(252px, 64vw);
-  margin: 0;
-}
-
-.vp-photo::before {
-  content: "";
-  position: absolute;
-  inset: -11px;
-  border: 1px solid var(--brass);
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  opacity: 0.7;
+  overflow: hidden;
+  background: #efefef;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06);
 }
 
-.vp-photo img,
-.vp-photo-empty {
+.ip-avatar img {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 50%;
   object-fit: cover;
-  object-position: 50% 30%;
-  background: #1c3a2d;
 }
 
-.vp-text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.vp-title {
-  margin: 44px 0 0;
-  font-family: "Bodoni Moda", "Didot", Georgia, serif;
-  font-optical-sizing: auto;
-  font-weight: 400;
-  font-size: clamp(22px, 7vw, 27px);
-  white-space: nowrap;
-  line-height: 1.1;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.vp-rule {
-  width: 28px;
-  height: 1px;
-  margin: 26px 0 22px;
-  background: var(--brass);
-  border: 0;
-}
-
-.vp-for {
-  margin: 0 0 14px;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--sage);
-}
-
-.vp-tg {
+.ip-name {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 12px;
-  width: min(100%, 300px);
-  height: 56px;
-  border-radius: 2px;
-  background: var(--ivory);
-  color: var(--green) !important;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  transition: background-color 200ms ease, transform 140ms var(--ease);
+  gap: 4px;
+  font-weight: 600;
+  min-width: 0;
 }
 
-.vp-tg svg {
-  width: 17px;
-  height: 17px;
+.ip-seal {
+  width: 14px;
+  height: 14px;
   flex: none;
 }
 
-.vp-tg:active {
+.ip-fast {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms ease, transform 120ms var(--ease);
+}
+
+.ip-fast:active {
+  transform: scale(0.96);
+}
+
+/* More menu: native details, no script */
+.ip-more {
+  position: relative;
+}
+
+.ip-more summary {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -6px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.ip-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.ip-more summary svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ip-menu {
+  position: absolute;
+  right: -6px;
+  top: 36px;
+  z-index: 10;
+  min-width: 200px;
+  padding: 6px 0;
+  background: var(--paper);
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  transform-origin: top right;
+  animation: ip-menu-in 160ms var(--ease);
+}
+
+.ip-menu a {
+  display: block;
+  padding: 10px 16px;
+}
+
+@keyframes ip-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* Photo: 4:5, full width of the column */
+.ip-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #f2f2f2;
+  overflow: hidden;
+}
+
+.ip-photo img,
+.ip-photo-empty {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+/* Actions */
+.ip-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 46px;
+  padding: 0 6px;
+}
+
+.ip-act {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  transition: transform 140ms var(--ease), color 150ms ease;
+}
+
+.ip-act svg {
+  width: 24px;
+  height: 24px;
+}
+
+.ip-act:active {
+  transform: scale(0.88);
+}
+
+.ip-act.is-liked {
+  color: #e0245e;
+}
+
+.ip-copied {
+  margin-left: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Caption */
+.ip-caption {
+  padding: 2px 16px 0;
+}
+
+.ip-caption h1 {
+  margin: 0;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.ip-cap-user {
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.ip-caption p {
+  margin: 4px 0 0;
+}
+
+.ip-caption .ip-for {
+  margin-top: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.ip-tg {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--tg);
+  color: #fff !important;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 150ms ease, transform 120ms var(--ease);
+}
+
+.ip-tg svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ip-tg:active {
   transform: scale(0.98);
 }
 
-.vp a:focus-visible {
-  outline: 1px solid var(--brass);
-  outline-offset: 4px;
+.ip a:focus-visible,
+.ip button:focus-visible,
+.ip summary:focus-visible {
+  outline: 2px solid var(--tg);
+  outline-offset: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .vp-fast:hover {
-    border-color: var(--ivory);
+  .ip-fast:hover {
+    background: #333;
   }
-  .vp-tg:hover {
-    background-color: #fff;
+  .ip-tg:hover {
+    background: #1f9bdc;
   }
-  .vp-foot a:hover {
-    color: var(--ivory);
+  .ip-act:hover {
+    color: var(--muted);
+  }
+  .ip-act.is-liked:hover {
+    color: #e0245e;
+  }
+  .ip-menu a:hover {
+    background: var(--feed);
+  }
+  .ip-foot a:hover {
+    color: var(--ink);
   }
 }
 
-/* Footer: required lines, kept small */
-.vp-foot {
-  margin: 0;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: var(--sage);
+.ip-foot {
+  margin: 20px 16px 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--muted);
 }
 
-.vp-foot a {
+.ip-foot a {
   text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--line);
-  transition: color 200ms ease;
+  text-underline-offset: 2px;
 }
 
-/* Desktop: a composed spread, photo on the left, text on a shared baseline to the right */
-@media (min-width: 900px) {
-  .vp {
-    padding: 32px 56px 28px;
+/* Desktop: a single post in a feed column, with a hairline border */
+@media (min-width: 600px) {
+  .ip {
+    background: var(--feed);
   }
 
-  .vp-top {
-    justify-content: flex-end;
+  /* Keep the whole post, Telegram button included, inside one desktop screen */
+  .ip-feed {
+    max-width: clamp(360px, calc((100vh - 290px) * 0.8), 470px);
+    padding: 24px 0 32px;
   }
 
-  .vp-main {
-    flex-direction: row;
-    justify-content: center;
-    gap: clamp(72px, 9vw, 136px);
-    text-align: left;
-    padding: 0;
+  .ip-post {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding-bottom: 16px;
   }
 
-  .vp-photo {
-    width: clamp(340px, 34vw, 440px);
-    height: clamp(340px, 34vw, 440px);
+  .ip-photo {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
 
-  .vp-photo::before {
-    inset: -16px;
-  }
-
-  .vp-text {
-    align-items: flex-start;
-    width: 320px;
-  }
-
-  .vp-title {
-    margin: 0;
-    font-size: 38px;
-    line-height: 1.08;
-    white-space: normal;
-  }
-
-  .vp-rule {
-    margin: 36px 0 30px;
-  }
-
-  .vp-tg {
-    width: 300px;
-  }
-
-  .vp-foot {
-    justify-content: flex-start;
-  }
-}
-
-@media (max-height: 640px) and (max-width: 899px) {
-  .vp-photo {
-    width: 180px;
-    height: 180px;
-  }
-  .vp-main {
-    padding: 20px 0 24px;
-  }
-  .vp-title {
-    margin-top: 34px;
-  }
-  .vp-rule {
-    margin: 20px 0 18px;
+  .ip-foot {
+    margin: 16px 4px 0;
+    border-top: 0;
+    padding-top: 0;
+    text-align: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vp-fast,
-  .vp-tg {
+  .ip-menu {
+    animation: none;
+  }
+  .ip-act,
+  .ip-tg,
+  .ip-fast {
     transition: none;
   }
 }

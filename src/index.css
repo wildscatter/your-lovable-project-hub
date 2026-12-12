@@ -45,6 +45,12 @@
     --emerald: 155 75% 48%;
     --slate-blue: 215 55% 60%;
 
+    /* VIP contact page (homepage): warm black, charcoal, ivory, muted gold */
+    --vip-ink: 30 8% 5%;
+    --vip-charcoal: 30 5% 11%;
+    --vip-ivory: 40 30% 92%;
+    --vip-gold: 38 38% 64%;
+
     --sidebar-background: 258 32% 8%;
     --sidebar-foreground: 0 0% 100%;
     --sidebar-primary: 70 96% 65%;

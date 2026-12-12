@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
   darkMode: ["class"],
@@ -52,6 +53,12 @@ export default {
         rose: "hsl(var(--rose))",
         emerald: "hsl(var(--emerald))",
         "slate-blue": "hsl(var(--slate-blue))",
+        vip: {
+          ink: "hsl(var(--vip-ink))",
+          charcoal: "hsl(var(--vip-charcoal))",
+          ivory: "hsl(var(--vip-ivory))",
+          gold: "hsl(var(--vip-gold))",
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -67,6 +74,9 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      transitionTimingFunction: {
+        "out-strong": "cubic-bezier(0.23, 1, 0.32, 1)",
       },
       keyframes: {
         "accordion-down": {
@@ -99,5 +109,12 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [
+    require("tailwindcss-animate"),
+    // `pointer-hover:` = hover styles only on devices that really hover (no sticky hover after a tap).
+    plugin(({ addVariant }) => {
+      addVariant("pointer-hover", "@media (hover: hover) and (pointer: fine) { &:hover }");
+      addVariant("group-pointer-hover", "@media (hover: hover) and (pointer: fine) { :merge(.group):hover & }");
+    }),
+  ],
 } satisfies Config;

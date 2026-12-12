@@ -5,11 +5,10 @@
 import { telegramUrl } from "@/lib/telegram";
 
 /**
- * Profile photo shown in the circle. Put a square image (at least 480x480) in
- * /public/images and set its path here, e.g. "/images/vip-manager.webp".
- * Leave as null to show the neutral placeholder.
+ * Round profile photo. Put a square photo (800x800 or larger, face centred) in /public/images
+ * and set its path here. null shows a neutral placeholder.
  */
-export const profileImage: string | null = null;
+export const profileImage: string | null = "/images/vip-manager.webp";
 
 /** "FAST BONUS" button target. Replace with your current affiliate link. */
 export const affiliateUrl = "https://cybetplay.com/tw4at7jqi";

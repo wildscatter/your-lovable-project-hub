@@ -120,7 +120,7 @@ export default function Index() {
         <nav className="vl-links" aria-label="Articles">
           {blogPosts.map((post) => (
             <a key={post.slug} href={`/blog/${post.slug}`}>
-              {shortTitle(post.title)}
+              {post.navLabel ?? shortTitle(post.title)}
             </a>
           ))}
         </nav>

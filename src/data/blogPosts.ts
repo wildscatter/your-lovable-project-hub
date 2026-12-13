@@ -9,6 +9,8 @@ export interface BlogPost {
   metaDescription?: string;
   /** Shorter <title> for search results (keeps the H1 as `title`). */
   seoTitle?: string;
+  /** Short, low-key link text for the home page footer. Falls back to the title. */
+  navLabel?: string;
   /** ISO date of the last meaningful edit. */
   updated?: string;
   content: string;
@@ -22,6 +24,7 @@ const EDITORIAL_BIO =
 export const blogPosts: BlogPost[] = [
   {
     slug: "best-online-casinos-2026",
+    navLabel: "Top picks 2026",
     seoTitle: "Best Online Casinos 2026: Tested Picks | WildScatter",
     title: "Best Online Casinos 2026: Where Smart Players Are Heading This Year",
     excerpt: "After testing dozens of platforms over the past six months, here are the online casinos that genuinely earned their spot at the top in 2026.",
@@ -94,6 +97,7 @@ Don't just take my word for it — do your own research, start with small deposi
   },
   {
     slug: "no-deposit-casino-bonus-2026",
+    navLabel: "No-deposit offers",
     seoTitle: "No Deposit Casino Bonuses 2026: Real vs Bait | WildScatter",
     title: "No Deposit Casino Bonuses in 2026: What's Real, What's Bait",
     excerpt: "Everyone loves free money, but most no deposit bonuses come with catches. Here's how to find the ones that actually pay out.",
@@ -168,6 +172,7 @@ If the casino passes your no deposit test, then consider making a deposit and cl
   },
   {
     slug: "how-to-choose-safe-online-casino",
+    navLabel: "Safety checklist",
     seoTitle: "How to Choose a Safe Online Casino: Checklist | WildScatter",
     title: "How to Choose a Safe Online Casino: The Complete Checklist",
     excerpt: "With thousands of online casinos competing for your attention, here's exactly how to separate the trustworthy platforms from the dangerous ones.",
@@ -269,6 +274,7 @@ But even if you use our recommendations as a starting point, I encourage you to 
   },
   {
     slug: "casino-welcome-bonus-guide",
+    navLabel: "Welcome offer guide",
     seoTitle: "Casino Welcome Bonus Guide 2026 | WildScatter",
     title: "Casino Welcome Bonus Guide: How to Get the Most Value Without Getting Burned",
     excerpt: "Welcome bonuses can double or even triple your first deposit — but the terms matter more than the headline number. Here's what experienced players know.",
@@ -372,6 +378,7 @@ If you're a casual player or new to online casinos, welcome bonuses are usually 
   },
   {
     slug: "what-is-vip-casino-program",
+    navLabel: "VIP programs explained",
     seoTitle: "What Is a VIP Casino Program? | WildScatter",
     title: "What Is a VIP Casino Program? The Insider's Guide to Loyalty Rewards",
     excerpt: "VIP casino programs promise exclusive perks and better odds — but who actually benefits, and how do you know if you qualify?",

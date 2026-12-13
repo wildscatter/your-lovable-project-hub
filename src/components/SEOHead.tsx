@@ -13,7 +13,7 @@ interface SEOHeadProps {
 }
 
 export const DEFAULT_OG_IMAGE = "https://wildscatter.com/og/default.jpg";
-const DEFAULT_OG_ALT = "WildScatter: casino bonus codes from your VIP manager on Telegram. 18+";
+const DEFAULT_OG_ALT = "WildScatter: your VIP manager on Telegram";
 
 const SEOHead = ({
   title,

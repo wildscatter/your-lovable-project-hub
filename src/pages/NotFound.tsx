@@ -1,27 +1,16 @@
-import Header from "@/components/casino/Header";
 import SEOHead from "@/components/SEOHead";
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
-  return (
-    <div><Header /><div className="flex min-h-screen items-center justify-center bg-muted">
-      <SEOHead title="Page Not Found | WildScatter" description="This page could not be found. Browse WildScatter for casino information and guides." noindex />
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
-      </div>
-    </div></div>
-  );
-};
+const NotFound = () => (
+  <main className="flex min-h-screen items-center justify-center bg-background px-4">
+    <SEOHead title="Page Not Found | WildScatter" description="This page could not be found." noindex />
+    <div className="text-center">
+      <h1 className="mb-4 text-4xl font-bold text-foreground">404</h1>
+      <p className="mb-6 text-lg text-muted-foreground">This page doesn't exist.</p>
+      <a href="/" className="text-primary underline underline-offset-4 hover:text-primary/90">
+        Back to the home page
+      </a>
+    </div>
+  </main>
+);
 
 export default NotFound;

@@ -10,11 +10,5 @@ import { telegramUrl } from "@/lib/telegram";
  */
 export const profileImage: string | null = "/images/vip-manager-2.webp";
 
-/** "FAST BONUS" button target. Replace with your current affiliate link. */
-export const affiliateUrl = "https://cybetplay.com/tvhhirv4o";
-
-/** Casino behind affiliateUrl, sent to PostHog with each click. Update it together with the link. */
-export const affiliateName = "Cybet";
-
 /** Telegram link: change it in src/lib/telegram.ts (shared by the whole site). */
 export { telegramUrl };

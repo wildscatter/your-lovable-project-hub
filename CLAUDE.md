@@ -1,7 +1,6 @@
 # WildScatter
 
-Affiliate iGaming funnel site (wildscatter.com). Every public page should help a visitor **join our Telegram** or **claim a bonus**, while staying trustworthy, compliant and SEO-friendly. A full redesign is in progress.
-
+Personal contact page (wildscatter.com): the VIP manager's photo, the title and one Telegram button. As of December 2026 the site has no casino, bonus, gambling or affiliate content, and none should be added back. The older guidance below (funnel, affiliate links, blog) is kept for history only.
 ## Stack
 
 - Vite + React 18 + TypeScript, Tailwind + shadcn/ui (Radix), react-router, react-helmet-async

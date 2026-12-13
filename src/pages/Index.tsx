@@ -81,7 +81,9 @@ export default function Index() {
       <main className="vl-main">
         <h1 className="vl-title">
           <span className="vl-title-line" aria-hidden="true" />
-          <span className="vl-title-text">Your VIP manager</span>
+          <span className="vl-title-text">
+            Your <span className="vl-vip">VIP</span> manager
+          </span>
           <span className="vl-title-line" aria-hidden="true" />
         </h1>
 

@@ -199,6 +199,29 @@
   background: linear-gradient(270deg, transparent, var(--gold-soft));
 }
 
+/* "VIP": larger italic serif with a champagne sheen, set between two quiet words */
+.vl-vip {
+  display: inline-block;
+  margin: 0 0.12em 0 -0.06em;
+  font-size: 2.15em;
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  vertical-align: -0.18em;
+  background: linear-gradient(100deg, #fff 0%, #fff4d6 30%, var(--story-4) 50%, #fff4d6 70%, #fff 100%) 0 0 / 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(252, 175, 69, 0.45)) drop-shadow(0 1px 1px rgba(26, 16, 32, 0.35));
+  animation: vl-vip-sheen 5s ease-in-out 1.2s infinite;
+}
+
+@keyframes vl-vip-sheen {
+  0%, 60% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
 /* ---------- 3. Portrait ---------- */
 .vl-portrait {
   position: relative;
@@ -577,6 +600,10 @@
   .vl-badge,
   .vl-atmos {
     animation: vl-fade 300ms ease both;
+  }
+  .vl-vip {
+    animation: none;
+    background-position: 50% 0;
   }
   .vl-fast,
   .vl-tg,

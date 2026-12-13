@@ -210,6 +210,35 @@
 
 /* ---------- 4. Telegram ---------- */
 
+/* Notification-style badge on the Telegram button: one pop on load, then still */
+.vl-badge {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--badge);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  box-shadow: 0 0 0 2.5px #fff, 0 6px 14px -6px rgba(60, 0, 60, 0.6);
+  animation: vl-pop 420ms var(--ease) 900ms backwards;
+}
+
+@keyframes vl-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
 .vl-tg {
   margin-top: 16px;
   display: inline-flex;
@@ -457,6 +486,7 @@
   .vl-title,
   .vl-tg,
   .vl-foot,
+  .vl-badge,
   .vl-atmos {
     animation: vl-fade 300ms ease both;
   }

@@ -203,8 +203,8 @@
 .vl-portrait {
   position: relative;
   flex: none;
-  width: min(264px, 68vw);
-  height: min(264px, 68vw);
+  width: min(304px, 78vw);
+  height: min(304px, 78vw);
   margin-top: 36px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.15);
@@ -248,7 +248,7 @@
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  object-position: 50% 32%;
+  object-position: 50% 30%;
 }
 
 /* ---------- 4. Telegram ---------- */
@@ -500,8 +500,8 @@
     width: 40px;
   }
   .vl-portrait {
-    width: 320px;
-    height: 320px;
+    width: 380px;
+    height: 380px;
     margin-top: 40px;
     box-shadow:
       0 0 0 6px #fff,
@@ -524,8 +524,8 @@
 
 @media (min-width: 1200px) and (min-height: 860px) {
   .vl-portrait {
-    width: 340px;
-    height: 340px;
+    width: 420px;
+    height: 420px;
   }
 }
 
@@ -535,8 +535,8 @@
     padding: 28px 0 32px;
   }
   .vl-portrait {
-    width: min(208px, 60vw);
-    height: min(208px, 60vw);
+    width: min(240px, 66vw);
+    height: min(240px, 66vw);
     margin-top: 28px;
   }
   .vl-lede {

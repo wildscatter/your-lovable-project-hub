@@ -1,7 +1,6 @@
 import posthog from "posthog-js";
 import SEOHead from "@/components/SEOHead";
-import { blogPosts } from "@/data/blogPosts";
-import { affiliateName, affiliateUrl, profileImage, telegramUrl } from "@/config/vipPage";
+import { profileImage, telegramUrl } from "@/config/vipPage";
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
@@ -19,7 +18,7 @@ const websiteJsonLd = {
       "@id": "https://wildscatter.com/#website",
       name: "WildScatter",
       url: "https://wildscatter.com/",
-      description: "Casino bonus offers from your personal VIP manager on Telegram, plus guides to bonuses and safe casinos.",
+      description: "Your personal VIP manager. Message me on Telegram.",
       publisher: { "@id": "https://wildscatter.com/#org" },
     },
   ],
@@ -27,9 +26,6 @@ const websiteJsonLd = {
 
 // React 18.3 warns on camelCase `fetchPriority`; the lowercase attribute passes straight through to the HTML.
 const highPriority = { fetchpriority: "high" } as Record<string, string>;
-
-/** "What Is X? The Guide" → "What Is X?"; "Title: subtitle" → "Title". */
-const shortTitle = (title: string) => title.match(/^[^:?]*\??/)?.[0].trim() ?? title;
 
 /** Telegram mark: paper plane cut out of a circle. */
 function TelegramMark() {
@@ -52,36 +48,17 @@ export default function Index() {
       </div>
       <SEOHead
         title="WildScatter: Your VIP Manager on Telegram"
-        description="Message the WildScatter VIP manager on Telegram for personal casino bonus codes, plus guides to bonuses and safe casinos. 18+. T&Cs apply. Play responsibly."
+        description="WildScatter: your personal VIP manager. Tap the button to message me directly on Telegram and get a quick, personal reply."
         canonical="https://wildscatter.com/"
         jsonLd={websiteJsonLd}
       />
 
-      <header className="vl-top">
-        <a
-          className="vl-fast"
-          href={affiliateUrl}
-          target="_blank"
-          rel="sponsored nofollow noopener"
-          onClick={() => posthog.capture("casino_affiliate_link_clicked", { location: "home_fast_bonus", casino_name: affiliateName })}
-        >
-          Fast bonus <span className="vl-fast-casino">· {affiliateName}</span>
-          <span className="vl-arrow" aria-hidden="true">
-            <svg viewBox="0 0 12 12" focusable="false">
-              <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
-            </svg>
-            <svg viewBox="0 0 12 12" focusable="false">
-              <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
-            </svg>
-          </span>
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      </header>
-
       <main className="vl-main">
         <h1 className="vl-title">
           <span className="vl-title-line" aria-hidden="true" />
-          <span className="vl-title-text">Your VIP manager</span>
+          <span className="vl-title-text">
+            Your <span className="vl-vip">VIP</span> manager
+          </span>
           <span className="vl-title-line" aria-hidden="true" />
         </h1>
 
@@ -102,7 +79,6 @@ export default function Index() {
           )}
         </div>
 
-        <p className="vl-lede">I send personal casino bonus codes on Telegram. Free to ask, 18+ only.</p>
         <a
           className="vl-tg"
           href={telegramUrl}
@@ -112,35 +88,21 @@ export default function Index() {
         >
           <TelegramMark />
           <span>Message me on Telegram</span>
-          <span className="vl-badge" aria-hidden="true">Bonus codes</span>
+          <span className="vl-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <rect x="3" y="8" width="18" height="4" rx="1" />
+              <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />
+              <path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+            </svg>
+          </span>
           <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </main>
 
       <footer className="vl-foot">
-        <nav className="vl-links" aria-label="Articles">
-          {blogPosts.map((post) => (
-            <a key={post.slug} href={`/blog/${post.slug}`}>
-              {shortTitle(post.title)}
-            </a>
-          ))}
-        </nav>
         <nav className="vl-links" aria-label="Site">
-          <a href="/blog">Blog</a>
-          <a href="/about">About</a>
-          <a href="/support">Support</a>
           <a href="/privacy-policy">Privacy</a>
-          <a href="/terms">Terms</a>
         </nav>
-        <p className="vl-legal">
-          <span>18+</span>
-          <span aria-hidden="true">·</span>
-          <span>T&amp;Cs apply</span>
-          <span aria-hidden="true">·</span>
-          <span>Affiliate link</span>
-          <span aria-hidden="true">·</span>
-          <a href="/responsible-gambling">Play responsibly</a>
-        </p>
       </footer>
     </div>
   );

@@ -3,18 +3,14 @@ import { StaticRouter } from "react-router-dom/server";
 import { HelmetProvider, type HelmetServerState } from "react-helmet-async";
 import { AppContent } from "./App";
 import { HomeContent } from "./HomeApp";
-import { blogPosts } from "./data/blogPosts";
 
 export const publicRoutes = [
-  "/", "/about", "/support", "/blog", "/responsible-gambling", "/privacy-policy", "/terms",
-  ...blogPosts.map(post => `/blog/${post.slug}`),
+  "/", "/privacy-policy",
 ];
 /** Sitemap <lastmod> for routes with a known edit date. */
-export const lastModified: Record<string, string> = Object.fromEntries(
-  blogPosts.map(post => [`/blog/${post.slug}`, post.updated ?? post.date]),
-);
+export const lastModified: Record<string, string> = {};
 
-export const privateRoutes = ["/auth", "/reset-password", "/email-sent"];
+export const privateRoutes: string[] = [];
 
 export function render(url: string) {
   const context = {} as { helmet: HelmetServerState };

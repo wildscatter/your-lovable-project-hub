@@ -1,2 +1,13 @@
 # Public and utility routes are generated as HTML during the build.
 # Cloudflare Pages serves 404.html for unknown routes.
+
+# The site is now a single contact page. Old pages send visitors home.
+/about                  /  301
+/support                /  301
+/blog                   /  301
+/blog/*                 /  301
+/responsible-gambling   /  301
+/terms                  /  301
+/auth                   /  301
+/reset-password         /  301
+/email-sent             /  301

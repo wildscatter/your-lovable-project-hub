@@ -1,96 +1,82 @@
-import Header from "@/components/casino/Header";
-import Footer from "@/components/casino/Footer";
 import SEOHead from "@/components/SEOHead";
 
 const PrivacyPolicy = () => (
   <div className="min-h-screen bg-background">
     <SEOHead
       title="Privacy Policy | WildScatter"
-      description="WildScatter privacy policy. Learn how we collect, use, and protect your personal information on our casino review website."
+      description="Privacy policy for wildscatter.com: what visit data we collect, how we use analytics and cookies, and how to contact us about it."
       canonical="https://wildscatter.com/privacy-policy"
     />
-    <Header />
-    <main className="py-12 md:py-20">
-      <div className="container mx-auto px-4 max-w-3xl">
-        <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">Privacy Policy</h1>
-        <p className="text-sm text-muted-foreground mb-8">Last updated: March 13, 2026</p>
+    <header className="container mx-auto max-w-3xl px-4 pt-8">
+      <a href="/" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
+        ← WildScatter
+      </a>
+    </header>
+    <main className="py-10 md:py-16">
+      <div className="container mx-auto max-w-3xl px-4">
+        <h1 className="mb-2 text-3xl font-bold text-foreground md:text-4xl">Privacy Policy</h1>
+        <p className="mb-8 text-sm text-muted-foreground">Last updated: December 13, 2026</p>
 
-        <div className="space-y-6 text-sm md:text-base text-muted-foreground leading-relaxed">
+        <div className="space-y-6 text-sm leading-relaxed text-muted-foreground md:text-base">
           <p>
-            <strong className="text-foreground">WildScatter</strong> ("we," "us," or "our") operates the website wildscatter.com. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website.
+            <strong className="text-foreground">WildScatter</strong> ("we", "us") runs wildscatter.com. This policy
+            explains what information we collect when you visit the site and how we use it.
           </p>
 
-          <h2 className="text-xl font-semibold text-foreground pt-4">Information We Collect</h2>
-          <p>We may collect the following types of information:</p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li><strong className="text-foreground">Personal Data:</strong> Email address, name, and other information you voluntarily provide through our VIP offer form or account registration.</li>
-            <li><strong className="text-foreground">Usage Data:</strong> Browser type, operating system, pages visited, time spent on pages, referring URLs, and other diagnostic data collected automatically.</li>
-            <li><strong className="text-foreground">Cookies and Tracking:</strong> We use cookies and similar technologies to track activity on our website and improve your experience.</li>
+          <h2 className="pt-4 text-xl font-semibold text-foreground">What we collect</h2>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>
+              <strong className="text-foreground">Usage data:</strong> browser type, device, pages visited, time on
+              page, referring URL and the buttons you click.
+            </li>
+            <li>
+              <strong className="text-foreground">Session recordings:</strong> we record how pages are used (scrolls,
+              clicks) to improve the site. Anything typed into form fields is masked and never recorded.
+            </li>
+            <li>
+              <strong className="text-foreground">Cookies:</strong> small files that let our analytics tell one visit
+              from another.
+            </li>
+          </ul>
+          <p>We do not ask for your name, email or any account details on this site.</p>
+
+          <h2 className="pt-4 text-xl font-semibold text-foreground">How we use it</h2>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>To keep the site working and fix technical problems</li>
+            <li>To understand which parts of the site people use, so we can improve it</li>
           </ul>
 
-          <h2 className="text-xl font-semibold text-foreground pt-4">How We Use Your Information</h2>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>To provide and maintain our website</li>
-            <li>To send you personalized casino offers (only if you opt in)</li>
-            <li>To analyze website usage and improve our content</li>
-            <li>To communicate with you regarding support inquiries</li>
-            <li>To detect and prevent fraud or technical issues</li>
+          <h2 className="pt-4 text-xl font-semibold text-foreground">Third-party services</h2>
+          <p>
+            We use PostHog for analytics and Cloudflare for hosting. They process data only to provide these services
+            to us. The Telegram button opens Telegram, which has its own privacy policy.
+          </p>
+
+          <h2 className="pt-4 text-xl font-semibold text-foreground">Your rights</h2>
+          <p>Depending on where you live, you may ask us to:</p>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>Tell you what data we hold about you</li>
+            <li>Correct or delete it</li>
           </ul>
+          <p>You can also block cookies in your browser settings.</p>
 
-          <h2 className="text-xl font-semibold text-foreground pt-4">Cookies</h2>
+          <h2 className="pt-4 text-xl font-semibold text-foreground">Children</h2>
+          <p>This site is not meant for anyone under 18, and we do not knowingly collect data from children.</p>
+
+          <h2 className="pt-4 text-xl font-semibold text-foreground">Changes</h2>
+          <p>If we change this policy, we will post the new version here and update the date above.</p>
+
+          <h2 className="pt-4 text-xl font-semibold text-foreground">Contact</h2>
           <p>
-            We use cookies to enhance your browsing experience. Cookies are small data files stored on your device. You can instruct your browser to refuse all cookies or indicate when a cookie is being sent. However, some features of our website may not function properly without cookies.
-          </p>
-          <p>We use the following types of cookies:</p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li><strong className="text-foreground">Essential Cookies:</strong> Required for the website to function properly.</li>
-            <li><strong className="text-foreground">Analytics Cookies:</strong> Help us understand how visitors interact with our website.</li>
-            <li><strong className="text-foreground">Marketing Cookies:</strong> Used to track visitors across websites for advertising purposes.</li>
-          </ul>
-
-          <h2 className="text-xl font-semibold text-foreground pt-4">Affiliate Relationships</h2>
-          <p>
-            WildScatter is an affiliate website. Some links on our site are affiliate links, meaning we may earn a commission if you click through and sign up at a partner casino. This does not affect our editorial independence or the accuracy of our reviews. Affiliate partnerships do not influence our rankings.
-          </p>
-
-          <h2 className="text-xl font-semibold text-foreground pt-4">Third-Party Services</h2>
-          <p>
-            We may employ third-party services for analytics (such as web analytics tools), email delivery, and advertising. These third parties have access to your personal data only to perform specific tasks on our behalf and are obligated not to disclose or use it for any other purpose.
-          </p>
-
-          <h2 className="text-xl font-semibold text-foreground pt-4">Data Security</h2>
-          <p>
-            We use commercially acceptable means to protect your personal data. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.
-          </p>
-
-          <h2 className="text-xl font-semibold text-foreground pt-4">Your Rights</h2>
-          <p>Depending on your jurisdiction, you may have the right to:</p>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>Access the personal data we hold about you</li>
-            <li>Request correction of inaccurate data</li>
-            <li>Request deletion of your data</li>
-            <li>Opt out of marketing communications at any time</li>
-          </ul>
-
-          <h2 className="text-xl font-semibold text-foreground pt-4">Children's Privacy</h2>
-          <p>
-            Our website is not intended for anyone under the age of 18. We do not knowingly collect personal data from children under 18. If you are a parent or guardian and believe your child has provided us with personal data, please contact us.
-          </p>
-
-          <h2 className="text-xl font-semibold text-foreground pt-4">Changes to This Policy</h2>
-          <p>
-            We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.
-          </p>
-
-          <h2 className="text-xl font-semibold text-foreground pt-4">Contact Us</h2>
-          <p>
-            If you have any questions about this Privacy Policy, please contact us through our{" "}
-            <a href="/support" className="text-primary underline font-medium">Support page</a>.
+            Questions about this policy:{" "}
+            <a href="mailto:contact@wildscatter.com" className="font-medium text-primary underline">
+              contact@wildscatter.com
+            </a>
+            .
           </p>
         </div>
       </div>
     </main>
-    <Footer />
   </div>
 );
 

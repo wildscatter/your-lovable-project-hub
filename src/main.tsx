@@ -30,7 +30,7 @@ function initAnalytics() {
       capture_exceptions: true,
       // Structured logs via posthog.logger only; console output is not forwarded.
       logs: {
-        serviceName: "casino-web",
+        serviceName: "wildscatter-web",
         environment: import.meta.env.MODE,
       },
     });

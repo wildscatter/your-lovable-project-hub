@@ -181,25 +181,6 @@
   box-shadow: 0 0 16px hsl(42 65% 55% / 0.06), inset 0 1px 0 hsl(42 65% 55% / 0.06);
 }
 
-.card-casino {
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-@media (hover: hover) {
-  .card-casino:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 40px hsl(42 65% 55% / 0.1), 0 0 16px hsl(350 55% 58% / 0.05);
-    border-color: hsl(42 65% 55% / 0.3);
-  }
-}
-
-@media (hover: none) {
-  .card-casino:active {
-    transform: scale(0.99);
-    border-color: hsl(38 95% 58% / 0.3);
-  }
-}
-
 .sparkle {
   animation: sparkle-rotate 3s ease-in-out infinite;
 }

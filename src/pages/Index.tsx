@@ -91,8 +91,8 @@ export default function Index() {
             <img
               src={profileImage}
               alt="Portrait of the WildScatter VIP manager"
-              width={800}
-              height={800}
+              width={900}
+              height={900}
               loading="eager"
               decoding="async"
               {...highPriority}

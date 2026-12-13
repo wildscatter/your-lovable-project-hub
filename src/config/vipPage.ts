@@ -8,7 +8,7 @@ import { telegramUrl } from "@/lib/telegram";
  * Round profile photo. Put a square photo (800x800 or larger, face centred) in /public/images
  * and set its path here. null shows a neutral placeholder.
  */
-export const profileImage: string | null = "/images/vip-manager.webp";
+export const profileImage: string | null = "/images/vip-manager-2.webp";
 
 /** "FAST BONUS" button target. Replace with your current affiliate link. */
 export const affiliateUrl = "https://cybetplay.com/tw4at7jqi";

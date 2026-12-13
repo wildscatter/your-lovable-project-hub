@@ -67,7 +67,7 @@ Their VIP system is straightforward: play naturally and the rewards scale up. I 
 
 Cybet is a newer platform worth a look. Check its welcome package terms on the site before you deposit (TODO(verify) current offer), the game library covers the major providers, and the site loads quickly on mobile.
 
-For players looking for fresh promotions and a platform that's actively trying to earn your loyalty, [Cybet is worth checking out](https://cybetplay.com/tw4at7jqi).
+For players looking for fresh promotions and a platform that's actively trying to earn your loyalty, [Cybet is worth checking out](https://cybetplay.com/tvhhirv4o).
 
 ### Cloudbet — The Bitcoin Pioneer
 

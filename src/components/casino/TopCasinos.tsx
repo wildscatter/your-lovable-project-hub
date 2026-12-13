@@ -15,7 +15,7 @@ const casinos = [
     brandColor: "from-amber-500 to-yellow-600",
     brandBg: "bg-amber-500/10 border-amber-500/30",
     brandText: "text-amber-400",
-    link: "https://cybetplay.com/tw4at7jqi",
+    link: "https://cybetplay.com/tvhhirv4o",
     isComingSoon: false,
   },
   {

@@ -102,7 +102,6 @@ export default function Index() {
           )}
         </div>
 
-        <p className="vl-lede">I send personal casino bonus codes on Telegram. Free to ask, 18+ only.</p>
         <a
           className="vl-tg"
           href={telegramUrl}

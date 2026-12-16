@@ -1,3 +1,3 @@
-// Link behind the site's Telegram button (one place for the whole site).
-// Previously the personal chat https://t.me/wildscattergroup.
-export const telegramUrl = "https://gamdom.com/r/wildscatter";
+// Personal Telegram chat: visitors land on "Send message", with no member count.
+// Switch to the community group invite once the group has real members.
+export const telegramUrl = "https://t.me/wildscattergroup";
